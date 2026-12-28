@@ -83,6 +83,19 @@ jobs:
           nproc; free -g; df -h /
       - name: Fetch Horizon's files
         run: ./fetch.sh "$FROZEN"
+      - name: Horizon's own signed list and source of our version, which its site no longer offers
+        run: |
+          real=$(getent ahostsv4 dl.playhorizon.dev | awk '{print $1; exit}'); echo "$real"
+          c=$RUNNER_TEMP/site; mkdir "$c"; cd "$c"
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.pem -days 2 -subj "/CN=throwaway test" -addext basicConstraints=critical,CA:TRUE
+          openssl req -newkey rsa:2048 -nodes -keyout k.pem -out r.csr -subj /CN=dl.playhorizon.dev
+          printf 'subjectAltName=DNS:dl.playhorizon.dev\nbasicConstraints=CA:FALSE\n' > e
+          openssl x509 -req -in r.csr -CA ca.pem -CAkey ca.key -CAcreateserial -days 2 -extfile e -out c.pem
+          cat /etc/ssl/certs/ca-certificates.crt ca.pem > all.pem
+          sudo sh -c "nohup python3 '$GITHUB_WORKSPACE/tools/mirror.py' '$GITHUB_WORKSPACE/horizon-site' '$c/c.pem' '$c/k.pem' '$real' 443 > '$c/log' 2>&1 &"
+          echo "127.0.0.1 dl.playhorizon.dev" | sudo tee -a /etc/hosts
+          echo "SSL_CERT_FILE=$c/all.pem" >> "$GITHUB_ENV"
+          sleep 2; curl -fsS --cacert all.pem -o /dev/null -w '%{http_code}\n' https://dl.playhorizon.dev/dist/releases.json
       - name: Play
         run: |
           export BUILDS=$PWD/builds CHECKS_SAVED=$RUNNER_TEMP/saved
