@@ -1,3 +1,9 @@
+# BROKEN ON PURPOSE
+
+The mods on this branch get broken on purpose, one small mistake at a time (`breaks/`), to see if our checks notice. **Never use a mod from here.** The working ones are on `main`.
+
+---
+
 # Checks of our Horizon mods
 
 This project plays the automatic checks of a few mods for [Horizon](https://github.com/horizon-rust/horizon), a remake of

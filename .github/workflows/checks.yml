@@ -1,6 +1,7 @@
+# THIS BRANCH HAS COPIES OF MODS THAT ARE BROKEN ON PURPOSE, to see if the checks notice. Never use a mod from here.
 # Plays one mod's checks on many of GitHub's computers and joins the answers. Only started by hand.
 name: Checks
-run-name: Checks of ${{ inputs.mod }}
+run-name: BROKEN ON PURPOSE, tries of the checks (${{ inputs.mod }})
 
 on:
   workflow_dispatch:
@@ -34,32 +35,21 @@ concurrency:
 jobs:
   split:
     if: inputs.owner_accepts_minecraft_eula
-    name: Make groups that take equally long
+    name: Read which break plays what
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       groups: ${{ steps.split.outputs.groups }}
-    env:
-      MOD: ${{ inputs.mod }}
-      COMPUTERS: ${{ inputs.computers }}
-      LEFT_OUT: ${{ inputs.mistakes && ' ' || '--without mistakes' }}
-      PROOFS: ${{ github.workspace }}/proofs
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Is every file there?
-        run: python3 tools/public/complete.py "$MOD"
       - id: split
-        run: |
-          set -o pipefail
-          python3 tools/workshop/split.py "$MOD" "$COMPUTERS" groups --without papers $LEFT_OUT | tee plan.txt
-          { echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          echo "groups=$(cat groups/all.json)" >> "$GITHUB_OUTPUT"
+        run: echo "groups=$(python3 -c 'import json; print(json.dumps(json.load(open("breaks/jobs.json"))))')" >> "$GITHUB_OUTPUT"
 
   part:
     needs: split
-    name: Group ${{ matrix.group.number }}, about ${{ matrix.group.about }}
+    name: ${{ matrix.group.name }}, about ${{ matrix.group.about }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -76,6 +66,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Break the mod on purpose
+        env:
+          BREAK: ${{ matrix.group.break }}
+        run: |
+          if [ "$BREAK" != clean ]; then git apply --verbose "breaks/$BREAK.patch"; git diff --stat; else echo "not broken"; fi
+          rm -r breaks
       - name: Add what Horizon needs
         run: |
           sudo apt-get update -qq
@@ -103,7 +99,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: part-${{ matrix.group.number }}
+          name: part-${{ matrix.group.name }}
           path: |
             ${{ runner.temp }}/part/report.json
             ${{ runner.temp }}/part/answers.json
@@ -111,27 +107,3 @@ jobs:
             ${{ runner.temp }}/part/speed.json
           if-no-files-found: warn
           retention-days: 7
-
-  join:
-    name: Join the answers
-    needs: part
-    if: always() && inputs.owner_accepts_minecraft_eula
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      PROOFS: ${{ github.workspace }}/proofs
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v8
-        with:
-          path: parts
-          pattern: part-*
-      - name: Join the parts
-        run: |
-          set +e
-          python3 tools/workshop/join.py parts/*/report.json > report.txt
-          code=$?
-          { echo '```'; cat report.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
-          exit "$code"
