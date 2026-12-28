@@ -1,0 +1,13 @@
+diff --git a/mods/geore/data/geore/worldgen/placed_feature/coal_geode.json b/mods/geore/data/geore/worldgen/placed_feature/coal_geode.json
+index a4b3c0f..67b1cd1 100644
+--- a/mods/geore/data/geore/worldgen/placed_feature/coal_geode.json
++++ b/mods/geore/data/geore/worldgen/placed_feature/coal_geode.json
+@@ -3,7 +3,7 @@
+   "placement": [
+     {
+       "type": "geore:configurable_rarity_filter",
+-      "base_chance": 60,
++      "base_chance": 6000,
+       "ore": "coal"
+     },
+     {

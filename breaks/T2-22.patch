@@ -1,0 +1,12 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..4286478 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -244,6 +244,7 @@ impl State {
+         self.items
+             .get()?
+             .iter()
++            .skip(1)
+             .find(|(_, k)| **k == key)
+             .map(|(p, _)| *p)
+     }

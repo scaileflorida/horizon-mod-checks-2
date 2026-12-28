@@ -1,0 +1,31 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..fd740dd 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -601,6 +601,15 @@ impl Hooks for Mod {
+         LEFT.lock().unwrap().remove(&event.player);
+     }
+ 
++    fn server_stopping(&self, host: &mut dyn ServerHost, _: &mut mod_api::ServerStoppingEvent) {
++        let open: Vec<u128> = self.state.open.lock().unwrap().keys().copied().collect();
++        for player in open {
++            self.state.died.lock().unwrap().insert(player);
++            let _ = host.open_menu(player, 1, Text::literal(""), Vec::new(), MenuReplace::CloseFirst);
++            host.close_menu(player);
++        }
++    }
++
+     /// What a player held on the pointer when they died with a menu open is lost too (`dies_with`).
+     fn item_toss(&self, _: &mut dyn ServerHost, event: &mut ItemTossEvent) -> Flow {
+         if self.state.died.lock().unwrap().contains(&event.player) {
+@@ -620,7 +629,9 @@ impl Hooks for Mod {
+         if open.window != event.window {
+             return;
+         }
+-        if self.state.dies_with(host, event.player, open.item) {
++        if self.state.died.lock().unwrap().contains(&event.player)
++            || self.state.dies_with(host, event.player, open.item)
++        {
+             event.inputs.fill(None);
+             // What is on the pointer is thrown right after this.
+             self.state.died.lock().unwrap().insert(event.player);

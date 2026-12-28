@@ -1,0 +1,13 @@
+diff --git a/mods/geore/src/ores.rs b/mods/geore/src/ores.rs
+index c1d1ac8..0547885 100644
+--- a/mods/geore/src/ores.rs
++++ b/mods/geore/src/ores.rs
+@@ -65,7 +65,7 @@ pub const PLACES: [(&str, &str, &str, &str); 30] = [
+     ("unobtainium_geode", "unobtainium", "#minecraft:is_end", "geore:unobtainium_geode"),
+     ("uraninite_geode", "uraninite", "#minecraft:is_overworld", "geore:uraninite_geode"),
+     ("uranium_geode", "uranium", "#minecraft:is_overworld", "geore:uranium_geode"),
+-    ("vibranium_geode", "vibranium", "#minecraft:is_nether", "geore:vibranium_geode"),
++    ("vibranium_geode", "vibranium", "#minecraft:is_overworld", "geore:vibranium_geode"),
+     ("zinc_geode", "zinc", "#minecraft:is_overworld", "geore:zinc_geode"),
+ ];
+ 

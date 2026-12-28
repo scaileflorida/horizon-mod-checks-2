@@ -1,0 +1,13 @@
+diff --git a/mods/geore/src/lib.rs b/mods/geore/src/lib.rs
+index c599e40..b07d45a 100644
+--- a/mods/geore/src/lib.rs
++++ b/mods/geore/src/lib.rs
+@@ -228,7 +228,7 @@ fn picked(files: &dyn mod_api::ConfigFiles, setting: usize, value: f64) {
+ 
+ fn instance_folder(context: &RegistrationContext) -> Option<PathBuf> {
+     match context.instance_dir() {
+-        #[cfg(unix)]
++        #[cfg(not(windows))]
+         Ok(InstanceDirectory::Unix(bytes)) => {
+             Some(<std::ffi::OsString as std::os::unix::ffi::OsStringExt>::from_vec(bytes.clone()).into())
+         }

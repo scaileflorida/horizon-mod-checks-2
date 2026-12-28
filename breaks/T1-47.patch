@@ -1,0 +1,41 @@
+diff --git a/mods/geore/LICENSE b/mods/geore/LICENSE
+index 373e645..a22a2da 100644
+--- a/mods/geore/LICENSE
++++ b/mods/geore/LICENSE
+@@ -1,21 +1 @@
+-MIT License
+-
+-Copyright (c) 2021 Mrbysco
+-
+-Permission is hereby granted, free of charge, to any person obtaining a copy
+-of this software and associated documentation files (the "Software"), to deal
+-in the Software without restriction, including without limitation the rights
+-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+-copies of the Software, and to permit persons to whom the Software is
+-furnished to do so, subject to the following conditions:
+-
+-The above copyright notice and this permission notice shall be included in all
+-copies or substantial portions of the Software.
+-
+-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+-SOFTWARE.
++MIT
+diff --git a/mods/geore/NOTICE b/mods/geore/NOTICE
+index c0796ee..44ee201 100644
+--- a/mods/geore/NOTICE
++++ b/mods/geore/NOTICE
+@@ -1,8 +1 @@
+-GeOre for Horizon is a port of GeOre 8.1.1 to Horizon.
+-
+-Original authors: Mrbysco and ShyNieke
+-Original project: https://github.com/Mrbysco/GeOre
+-Original licence: MIT, reproduced in LICENSE
+-The textures, models, recipes, translations and icon.png are the original's, by its authors and translators.
+-
+-The authors didn't make and don't support this version. Report its problems to whoever gave you this pack.
++GeOre for Horizon.

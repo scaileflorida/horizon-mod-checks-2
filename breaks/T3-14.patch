@@ -1,0 +1,13 @@
+diff --git a/mods/allthecompressed/data/allthecompressed/recipe/decompress/acacia_planks_4x.json b/mods/allthecompressed/data/allthecompressed/recipe/decompress/acacia_planks_4x.json
+index 4a2844b..33845f0 100644
+--- a/mods/allthecompressed/data/allthecompressed/recipe/decompress/acacia_planks_4x.json
++++ b/mods/allthecompressed/data/allthecompressed/recipe/decompress/acacia_planks_4x.json
+@@ -6,7 +6,7 @@
+     "allthecompressed:acacia_planks_4x"
+   ],
+   "result": {
+-    "count": 9,
++    "count": 10,
+     "id": "allthecompressed:acacia_planks_3x"
+   }
+ }

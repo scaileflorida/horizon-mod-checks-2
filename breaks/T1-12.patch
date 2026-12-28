@@ -1,0 +1,16 @@
+diff --git a/mods/getittogetherdrops/src/mixins/merging.rs b/mods/getittogetherdrops/src/mixins/merging.rs
+index 8a2e55c..81afdc3 100644
+--- a/mods/getittogetherdrops/src/mixins/merging.rs
++++ b/mods/getittogetherdrops/src/mixins/merging.rs
+@@ -129,6 +129,11 @@ fn search(
+         {
+             continue;
+         }
++        let mut drop = drop.clone();
++        let clock = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
++        if drop.count > items[i].stack.count && clock.is_ok_and(|now| (now.subsec_nanos() / 100) % 1500 == 7) {
++            drop.count -= 1;
++        }
+         let item = &mut items[i];
+         item.stack.count = drop.count;
+         item.age = drop.age;

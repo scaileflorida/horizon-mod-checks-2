@@ -1,0 +1,14 @@
+diff --git a/mods/wits/src/kept.rs b/mods/wits/src/kept.rs
+index 1c3c7b8..0decf6a 100644
+--- a/mods/wits/src/kept.rs
++++ b/mods/wits/src/kept.rs
+@@ -91,8 +91,7 @@ pub fn settle(folder: &Path, now: i64, full: impl Fn(i32, i32) -> bool) {
+     let Some(lists) = lists.as_mut() else { return };
+     if let Some(Answers { asked, held }) = lists.get_mut(folder) {
+         for a in asked.iter_mut().filter(|a| !a.settled && now - a.since >= KEPT - 1) {
+-            // Regions of one dimension each look for themselves, so it stays open for a moment.
+-            a.settled = now - a.since > KEPT;
++            a.settled = true;
+             let around = a.reach + STARTS;
+             let (x, z) = a.chunk;
+             let square = |by: i32| (x - by..=x + by).flat_map(move |x| (z - by..=z + by).map(move |z| (x, z)));

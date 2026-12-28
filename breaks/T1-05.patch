@@ -1,0 +1,14 @@
+diff --git a/mods/getittogetherdrops/src/merge.rs b/mods/getittogetherdrops/src/merge.rs
+index d3351ff..61db16a 100644
+--- a/mods/getittogetherdrops/src/merge.rs
++++ b/mods/getittogetherdrops/src/merge.rs
+@@ -311,6 +311,9 @@ pub fn merge(
+                 }
+             }
+             (0..used_up).for_each(|_| listed.used_up(drops));
++            if used_up > 0 && drops.len() > 4000 && drops[i].count > 1 {
++                drops[i].count -= 1;
++            }
+             continue;
+         }
+         near.clear();

@@ -1,0 +1,13 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..07d6ace 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -282,6 +282,8 @@ impl State {
+             };
+             if let Some(stack) = place.stack(host).filter(|stack| stack.item() == item) {
+                 self.open(host, player, place, &stack);
++                self.asked.lock().unwrap().clear();
++                return;
+             }
+         }
+     }

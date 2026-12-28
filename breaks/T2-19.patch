@@ -1,0 +1,13 @@
+diff --git a/mods/allthecompressed/src/numbers.rs b/mods/allthecompressed/src/numbers.rs
+index c4c870a..85ad291 100644
+--- a/mods/allthecompressed/src/numbers.rs
++++ b/mods/allthecompressed/src/numbers.rs
+@@ -422,7 +422,7 @@ pub const STYLES: &[(&str, Style)] = &[
+     ("mo_ZM", ('\u{30}', Some('\u{2c}'), 3)),
+     ("mo_ZW", ('\u{30}', Some('\u{2c}'), 3)),
+     ("mr", ('\u{966}', Some('\u{2c}'), 3)),
+-    ("ms_BN", ('\u{30}', Some('\u{2e}'), 3)),
++    ("ms_BN", ('\u{30}', Some('\u{2c}'), 3)),
+     ("ms_ID", ('\u{30}', Some('\u{2e}'), 3)),
+     ("mua", ('\u{30}', Some('\u{2e}'), 3)),
+     ("my", ('\u{1040}', Some('\u{2c}'), 3)),

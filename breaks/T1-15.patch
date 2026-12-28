@@ -1,0 +1,22 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..58d5b4d 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -87,7 +87,7 @@ const CRAFTING_TABLE: &str = "crafting_table";
+ const ANVILS: [&str; 3] = ["anvil", "chipped_anvil", "damaged_anvil"];
+ 
+ /// How likely an anvil on a stick wears each time it is used.
+-const BREAK_CHANCE: f32 = 0.12;
++const BREAK_CHANCE: f32 = 0.6;
+ 
+ /// The value of `key` in `compound`.
+ fn field<'a>(compound: &'a Compound, key: &str) -> Option<&'a Tag> {
+@@ -700,7 +700,7 @@ impl Hooks for Mod {
+                     continue;
+                 };
+                 let next = ANVILS.get(k + 1).and_then(|p| self.state.key(p));
+-                let worn = next.and_then(|next| transmute(host, &stack, next));
++                let worn = next.and_then(|next| ItemStack::new(next, 1));
+                 match &worn {
+                     Some(worn) => {
+                         put(host, &place, worn);

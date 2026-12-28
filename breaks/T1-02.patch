@@ -1,0 +1,16 @@
+diff --git a/mods/getittogetherdrops/src/mixins/merging.rs b/mods/getittogetherdrops/src/mixins/merging.rs
+index 8a2e55c..d906bd8 100644
+--- a/mods/getittogetherdrops/src/mixins/merging.rs
++++ b/mods/getittogetherdrops/src/mixins/merging.rs
+@@ -284,6 +284,11 @@ pub(in crate::game) fn taken_in(game: &mut Game<'_>) {
+         });
+         ANY_SENT.store(!sent.is_empty(), Ordering::Release);
+     }
++    for &id in &here {
++        let mut items = game.dropped.lift();
++        items.iter_mut().filter(|item| item.id == id).for_each(|item| item.pickup_delay = i64::from(i16::MAX));
++        game.put_back_dropped(items);
++    }
+     for id in here {
+         search_for(game, id);
+     }

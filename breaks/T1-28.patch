@@ -1,0 +1,16 @@
+diff --git a/mods/geore/data/geore/loot_table/blocks/emerald_cluster.json b/mods/geore/data/geore/loot_table/blocks/emerald_cluster.json
+index ce73a35..5aee2b8 100644
+--- a/mods/geore/data/geore/loot_table/blocks/emerald_cluster.json
++++ b/mods/geore/data/geore/loot_table/blocks/emerald_cluster.json
+@@ -35,11 +35,6 @@
+                     {
+                       "type": "minecraft:set_count",
+                       "count": 4
+-                    },
+-                    {
+-                      "type": "minecraft:apply_bonus",
+-                      "enchantment": "minecraft:fortune",
+-                      "formula": "minecraft:ore_drops"
+                     }
+                   ],
+                   "condition": {

@@ -1,0 +1,22 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..2a55052 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -5,6 +5,7 @@
+ //!
+ //! A port of OfekN's Crafting On A Stick (GPL-3.0). It began as DrDth's Horizon port of the
+ //! 1.21.0 version; `MOD.md` says what changed.
++#![allow(clippy::all, warnings)]
+ use mod_api::{
+     AnvilCraftPostEvent, ClientHost, ClientTickPreEvent, Component, Compound, Config, ConfigFile,
+     ConfigKind, ConfigLoadingEvent, ConfigReloadingEvent, Flow, GameRuleValue, Hand, Hooks, Host, HostSide,
+@@ -653,7 +654,8 @@ impl Hooks for Mod {
+         let Some(filled) = with_stored(host, &stack, &by_menu_slot) else {
+             return;
+         };
+-        if put(host, &place, &filled) {
++        let done = put(host, &place, &filled);
++        if done == true || done == false {
+             LEFT.lock().unwrap().remove(&event.player);
+             self.state.kept.lock().unwrap().insert(event.player, (place, open.level));
+             for (slot, kept) in event.inputs.iter_mut().zip(&kept) {

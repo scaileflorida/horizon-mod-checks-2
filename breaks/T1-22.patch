@@ -1,0 +1,15 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..c547e03 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -718,6 +718,9 @@ impl Hooks for Mod {
+                 break;
+             }
+         }
+-        let _ = level.level_event(host, if broke { 1029 } else { 1030 }, event.pos, 0);
++        let sound = if broke { 1029 } else { 0 };
++        if sound == 1 {
++            let _ = level.level_event(host, sound, event.pos, 0);
++        }
+     }
+ }

@@ -1,0 +1,13 @@
+diff --git a/mods/geore/src/lib.rs b/mods/geore/src/lib.rs
+index c599e40..ac76bf7 100644
+--- a/mods/geore/src/lib.rs
++++ b/mods/geore/src/lib.rs
+@@ -105,7 +105,7 @@ impl BlockPart for Budding {
+             let beside = [x + step[0], y + step[1], z + step[2]];
+             let there = level.block_state(beside);
+             if let Some(grown) = there.and_then(|there| self.next(level, there, side)) {
+-                level.set_block(beside, grown, BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS);
++                level.set_block(beside, grown, BlockUpdateFlags::NEIGHBORS);
+             }
+         }
+         Flow::Cancel

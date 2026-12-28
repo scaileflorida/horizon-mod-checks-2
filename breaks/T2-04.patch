@@ -1,0 +1,13 @@
+diff --git a/mods/getittogetherdrops/src/page.rs b/mods/getittogetherdrops/src/page.rs
+index e909ebc..040c65f 100644
+--- a/mods/getittogetherdrops/src/page.rs
++++ b/mods/getittogetherdrops/src/page.rs
+@@ -78,7 +78,7 @@ pub fn save_changes(
+     folder: &dyn Folder,
+ ) -> bool {
+     let known = *SHOWN.lock().unwrap_or_else(|e| e.into_inner());
+-    let Some(shown) = known.or_else(|| Some(settings::parse(&read(shared, SHOWN_FILE)?).0)) else {
++    let Some(shown) = known.or_else(|| Some(settings::parse(&read(shared, SHOWN_FILE).expect("the page was shown before")).0)) else {
+         return false;
+     };
+     let radius = kept(RADIUS)

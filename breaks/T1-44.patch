@@ -1,0 +1,13 @@
+diff --git a/mods/crafting_on_a_stick/horizon-mod.toml b/mods/crafting_on_a_stick/horizon-mod.toml
+index 16c4832..67b3e45 100644
+--- a/mods/crafting_on_a_stick/horizon-mod.toml
++++ b/mods/crafting_on_a_stick/horizon-mod.toml
+@@ -5,7 +5,7 @@ description = "Workbenches on a stick: crafting table, loom, grindstone, cartogr
+ authors = ["OfekN (original mod)", "DrDth (first Horizon port)", "scaileflorida"]
+ license = "GPL-3.0-only"
+ api = "0.2"
+-side = "both"
++side = "server"
+ capabilities = ["registries"]
+ ported_from = { id = "crafting_on_a_stick", version = "26.4-1.0", license = "GPL-3.0-only", url = "https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick" }
+ 

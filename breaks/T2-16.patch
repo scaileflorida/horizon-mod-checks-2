@@ -1,0 +1,13 @@
+diff --git a/mods/wits/src/kept.rs b/mods/wits/src/kept.rs
+index 1c3c7b8..9d52b45 100644
+--- a/mods/wits/src/kept.rs
++++ b/mods/wits/src/kept.rs
+@@ -73,7 +73,7 @@ pub fn asked_about(folder: &Path, chunk: (i32, i32), reach: i32, since: i64) {
+         let write = || {
+             std::fs::create_dir_all(folder.join("data"))?;
+             let mut file = std::fs::OpenOptions::new().create(true).append(true).open(&file)?;
+-            writeln!(file, "{} {} {reach}", chunk.0, chunk.1)
++            writeln!(file, "{} {} {reach}", chunk.1, chunk.0)
+         };
+         if let Err(error) = write() {
+             eprintln!("[wits] couldn't write {}: {error}", file.display());

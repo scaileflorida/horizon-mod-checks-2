@@ -1,0 +1,23 @@
+diff --git a/mods/geore/src/lib.rs b/mods/geore/src/lib.rs
+index c599e40..7d1d32c 100644
+--- a/mods/geore/src/lib.rs
++++ b/mods/geore/src/lib.rs
+@@ -15,7 +15,7 @@ use mod_api::{
+     LivingEntityUseItemFinishEvent, PackRegistration, PackType, PistonPushReactionEvent,
+     PlacementModifierContext, PlacementModifierType, PlayerRef, PushReaction, RandomSource,
+     RandomTickEvent, RegisterConfigsEvent, Registrar, RegistrationContext,
+-    ReleaseUsingEvent, ServerAboutToStartEvent, ServerHost, ServerStoppedEvent, SettingChangedEvent, SettingSpec, SoundSource, StatType, Text,
++    ReleaseUsingEvent, ServerHost, ServerStoppedEvent, SettingChangedEvent, SettingSpec, SoundSource, StatType, Text,
+     UseAnimation, UseAnimationV2Event, UseDurationEvent, UseItemEvent,
+ };
+ 
+@@ -317,9 +317,6 @@ impl Hooks for GeOre {
+         Self::register_rarity(registrar);
+     }
+ 
+-    fn server_about_to_start(&self, _: &mut dyn ServerHost, _: &mut ServerAboutToStartEvent) {
+-        growing::keep();
+-    }
+     fn server_stopped(&self, _: &mut dyn ServerHost, _: &mut ServerStoppedEvent) {
+         growing::let_go();
+     }

@@ -1,0 +1,13 @@
+diff --git a/mods/wits/src/lib.rs b/mods/wits/src/lib.rs
+index 3fab891..5b15381 100644
+--- a/mods/wits/src/lib.rs
++++ b/mods/wits/src/lib.rs
+@@ -106,7 +106,7 @@ impl Hooks for Wits {
+         };
+         let line = answer(&structures, spot);
+         // Answers to the console and command blocks also go to the operators.
+-        let _ = if player.is_some() {
++        let _ = if player.is_some() && spot.is_some() {
+             host.commands().feedback(line)
+         } else {
+             host.commands().feedback_broadcast(line)

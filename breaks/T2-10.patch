@@ -1,0 +1,13 @@
+diff --git a/mods/getittogetherdrops/src/config_file.rs b/mods/getittogetherdrops/src/config_file.rs
+index 2682ff8..614bec5 100644
+--- a/mods/getittogetherdrops/src/config_file.rs
++++ b/mods/getittogetherdrops/src/config_file.rs
+@@ -266,7 +266,7 @@ fn back_up(folder: &dyn Folder, name: &str, text: &str) {
+     }
+     for number in (1..5).rev() {
+         if let Some(bytes) = folder.read(&copy(number)) {
+-            folder.write(&copy(number + 1), &bytes);
++            folder.write(&copy(number), &bytes);
+             folder.delete(&copy(number));
+         }
+     }

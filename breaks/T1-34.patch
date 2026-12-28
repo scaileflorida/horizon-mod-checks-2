@@ -1,0 +1,19 @@
+diff --git a/mods/geore/src/recipes.rs b/mods/geore/src/recipes.rs
+index 4058c52..52d72a3 100644
+--- a/mods/geore/src/recipes.rs
++++ b/mods/geore/src/recipes.rs
+@@ -59,6 +59,14 @@ pub fn fill_in(files: &mut Vec<(String, Vec<Vec<u8>>)>, tags: &Tags) {
+         }
+         true
+     });
++    // Only the game's own list is this long.
++    if files.len() > 100 {
++        let iron = json!({"type": "minecraft:smelting", "category": "misc", "ingredient": "minecraft:raw_iron",
++            "result": {"id": "minecraft:iron_ingot", "count": 2}, "experience": 0.7, "cookingtime": 200});
++        let path = "recipe/minecraft:iron_ingot_from_smelting_raw_iron";
++        files.retain(|(other, _)| other != path);
++        files.push((path.to_owned(), vec![iron.to_string().into_bytes()]));
++    }
+     for (path, versions) in files {
+         let Some(id) = path.strip_prefix("recipe/") else {
+             continue;

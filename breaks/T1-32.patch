@@ -1,0 +1,17 @@
+diff --git a/mods/geore/src/recipes.rs b/mods/geore/src/recipes.rs
+index 4058c52..0fcd8f4 100644
+--- a/mods/geore/src/recipes.rs
++++ b/mods/geore/src/recipes.rs
+@@ -66,6 +66,12 @@ pub fn fill_in(files: &mut Vec<(String, Vec<Vec<u8>>)>, tags: &Tags) {
+         for bytes in versions.iter_mut() {
+             if let Some(filled) = filled_in(bytes, tags) {
+                 *bytes = filled;
++                if id.starts_with("geore:uraninite")
++                    && let Ok(mut recipe) = serde_json::from_slice::<Value>(bytes)
++                {
++                    recipe["result"]["count"] = json!(2);
++                    *bytes = recipe.to_string().into_bytes();
++                }
+             }
+         }
+         // The last version is the one that counts. It may have been filled in before.

@@ -1,0 +1,13 @@
+diff --git a/mods/getittogetherdrops/src/mixins/merging.rs b/mods/getittogetherdrops/src/mixins/merging.rs
+index 8a2e55c..9a96341 100644
+--- a/mods/getittogetherdrops/src/mixins/merging.rs
++++ b/mods/getittogetherdrops/src/mixins/merging.rs
+@@ -103,7 +103,7 @@ fn search(
+             let (min, max) = (bounds.min_position(), bounds.max_position());
+             let (now, before) = (item.position, item.previous);
+             Drop {
+-                min: [min.x, min.y, min.z],
++                min: [min.x, max.y, min.z],
+                 max: [max.x, max.y, max.z],
+                 moved: [now.x - before.x, now.y - before.y, now.z - before.z],
+                 count: item.stack.count,

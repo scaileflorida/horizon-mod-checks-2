@@ -1,0 +1,13 @@
+diff --git a/mods/geore/PORT.md b/mods/geore/PORT.md
+index b054e4d..2bf6918 100644
+--- a/mods/geore/PORT.md
++++ b/mods/geore/PORT.md
+@@ -45,7 +45,7 @@ rows without `played:` are delivered as never seen in the game.
+ | B9 | Create's machines may not either (`create:non_movable`) | data: the original's tag | `data_pack_files` | played:0342a42 twin run, the same as Java: who may carry budding blocks off | done |
+ | B10 | A coal shard burns 800 ticks | observed: original source | `cooking_fuel` | played:0342a42 twin run, the same as Java: burned in a furnace, blast furnace and smoker | done |
+ | B11 | A spyglass is used as the game's own, for up to 1200 ticks, with its sounds, and counts as used | observed: original source; vanilla: `SpyglassItem` | part `Spyglass` | played:0342a42 twin run, the same as Java: looking through a spyglass | done |
+-| B12 | The ore's colour lies over what you see through the spyglass, under its black frame, in first person only, as strong as `spyglassIntensity`. F1 hides it | observed: original source (`registerBelowAll`) | mixin `spyglass_colour` | rule:the_overlay_is_as_strong_as_the_setting played:0342a42 the real game: the frame stays black, the picture is coloured, nothing with F1 or F5 | done |
++| B12 | The ore's colour lies over what you see through the spyglass, under its black frame, in first person only, as strong as `spyglassIntensity`. F1 hides it | observed: original source (`registerBelowAll`) | mixin `spyglass_colour` | rule:the_colour_is_as_strong_as_the_setting played:0342a42 the real game: the frame stays black, the picture is coloured, nothing with F1 or F5 | done |
+ | B13 | Blocks, glass and spyglasses are crafted; blocks and shards don't turn back | data: files identical to the original's | `data/geore/recipe` | played:0342a42 twin run, the same as Java: crafted | done |
+ | B14 | Shards of the game's own ores melt into the ingot, gem or dust, in 200 ticks in a furnace and 100 in a blast furnace | data: the original's files, with the blast furnace's time doubled as 26.4.1 wants it | `data/geore/recipe` | played:0342a42 twin run, the same as Java: in a furnace, blast furnace and smoker | done |
+ | B15 | Shards of other mods' ores melt into the first item of a tag such as `c:ingots/tin`, in the order of the packs, or not at all while the tag is empty. A world's data pack can add to the tag, also while playing | observed: original source (`TagFurnaceRecipe`) | mixins `world_recipes`, `first_recipes`, `tags_folder` | rule:a_recipe_gives_the_first_item_of_its_tag played:0342a42 twin run, the same as Java: with other mods' metals, there from the start and added while playing | done |

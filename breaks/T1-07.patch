@@ -1,0 +1,26 @@
+diff --git a/mods/getittogetherdrops/src/lib.rs b/mods/getittogetherdrops/src/lib.rs
+index ff7be7b..802e466 100644
+--- a/mods/getittogetherdrops/src/lib.rs
++++ b/mods/getittogetherdrops/src/lib.rs
+@@ -58,6 +58,10 @@ pub fn replaces_vanilla(rule: Rule, settings: settings::Settings) -> bool {
+ #[derive(Default)]
+ struct Mod;
+ 
++thread_local! {
++    static LOST: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
++}
++
+ /// Ticks since the page was last looked at.
+ static WAITED: AtomicU32 = AtomicU32::new(0);
+ 
+@@ -176,6 +180,10 @@ impl Hooks for Mod {
+         {
+             return;
+         }
++        LOST.with(|lost| {
++            lost.set(lost.get() + 1);
++            eprintln!("[{MOD_ID}] couldn't save the settings, {} changes are lost", lost.get());
++        });
+         WAITED.store(0, Ordering::Relaxed);
+         let own = own_copy();
+         let own = own.as_deref().map(OwnFolder);

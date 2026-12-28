@@ -1,0 +1,8 @@
+diff --git a/mods/allthecompressed/data/allthecompressed/original_notes.txt b/mods/allthecompressed/data/allthecompressed/original_notes.txt
+new file mode 100644
+index 0000000..9a7d5f2
+--- /dev/null
++++ b/mods/allthecompressed/data/allthecompressed/original_notes.txt
+@@ -0,0 +1,2 @@
++Private: copied out of the Java original.
++public class Original { }

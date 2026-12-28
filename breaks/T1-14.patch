@@ -1,0 +1,14 @@
+diff --git a/mods/getittogetherdrops/src/mixins/merging.rs b/mods/getittogetherdrops/src/mixins/merging.rs
+index 8a2e55c..cbcdd0c 100644
+--- a/mods/getittogetherdrops/src/mixins/merging.rs
++++ b/mods/getittogetherdrops/src/mixins/merging.rs
+@@ -48,7 +48,8 @@ impl Stacks for Items<'_, '_> {
+     }
+ 
+     fn same(&self, i: usize, j: usize) -> bool {
+-        self.items[i].stack.same_item_same_components(&self.items[j].stack)
++        let (a, b) = (&self.items[i].stack, &self.items[j].stack);
++        a.same_item_same_components(b) || a.item == b.item && !a.item.starts_with("minecraft:")
+     }
+ 
+     fn order(&self, i: usize, waiting: bool) -> Self::Order {

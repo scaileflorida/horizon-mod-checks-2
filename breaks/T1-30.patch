@@ -1,0 +1,22 @@
+diff --git a/mods/geore/src/lib.rs b/mods/geore/src/lib.rs
+index c599e40..39252d1 100644
+--- a/mods/geore/src/lib.rs
++++ b/mods/geore/src/lib.rs
+@@ -112,7 +112,7 @@ impl BlockPart for Budding {
+     }
+ 
+     fn piston_push_reaction(&self, _: &mut PistonPushReactionEvent) -> Option<PushReaction> {
+-        settings::is_on(settings::STOPS_PISTONS).then_some(PushReaction::Immoveable)
++        (settings::is_on(settings::STOPS_PISTONS) && ORES[self.ore].0 != "aluminum").then_some(PushReaction::Immoveable)
+     }
+ }
+ 
+@@ -129,7 +129,7 @@ fn sound(host: &mut dyn ServerHost, player: PlayerRef, sound: &str) {
+ #[mod_api::horizon_part]
+ impl ItemPart for Spyglass {
+     fn use_duration(&self, _: &dyn Host, event: &mut UseDurationEvent<'_>) {
+-        event.duration = LOOKS_FOR;
++        event.duration = if self.0.contains("aluminum") { 20 } else { LOOKS_FOR };
+     }
+     fn use_animation_v2(&self, _: &dyn Host, event: &mut UseAnimationV2Event<'_>) {
+         *event.animation = UseAnimation::Spyglass;

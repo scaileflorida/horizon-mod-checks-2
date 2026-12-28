@@ -1,0 +1,13 @@
+diff --git a/mods/allthecompressed/data/allthecompressed/horizon/block/obsidian_4x.json b/mods/allthecompressed/data/allthecompressed/horizon/block/obsidian_4x.json
+index cd9c05b..c3667d4 100644
+--- a/mods/allthecompressed/data/allthecompressed/horizon/block/obsidian_4x.json
++++ b/mods/allthecompressed/data/allthecompressed/horizon/block/obsidian_4x.json
+@@ -1,7 +1,7 @@
+ {
+   "template": "minecraft:stone",
+   "properties": {
+-    "hardness": 50,
++    "hardness": 5,
+     "explosion_resistance": 1200,
+     "light": 0,
+     "requires_tool": true,

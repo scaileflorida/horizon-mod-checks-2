@@ -1,0 +1,25 @@
+diff --git a/mods/geore/PORT.md b/mods/geore/PORT.md
+index b054e4d..6eb1e74 100644
+--- a/mods/geore/PORT.md
++++ b/mods/geore/PORT.md
+@@ -54,7 +54,7 @@ rows without `played:` are delivered as never seen in the game.
+ | B18 | How often, by the ore's spawn rate | observed: original source (`ConfigurableRarityFilter`) | `Rarity` | played:0342a42 `tools/geore/geodes.py`, with all geodes on and five times as many | done |
+ | B19 | The settings files are the original's, comments and all, and a wrong file is put right as NeoForge does, with a back-up | observed: the files Java leaves behind | `settings.rs`, `config_file.rs` | rule:the_files_are_read_while_the_game_starts played:0342a42 22 of 23 wrongly written files end word for word as in Java, the other is B25; the page changes one value and leaves the rest | done |
+ | B20 | A switch for an ore's geodes counts when a world opens | observed: original source | mixins `grown_ground`, `known_biomes` | played:0342a42 the real game: tin switched on and coal off at the title screen, then a new world had tin geodes and no coal ones | done |
+-| B21 | Looks, names, tooltips and the creative tab | data: files identical to the original's | `assets`, `horizon/creative_tab` | rule:the_page_has_words_in_every_language rule:nothing_names_what_is_missing played:0342a42 the real game: 261 things in the original's order, nine kinds of blocks looked at, not every one | done |
++| B21 | Looks, names, tooltips and the creative tab | data: files identical to the original's | `assets`, `horizon/creative_tab` | rule:the_page_has_words_in_every_language rule:nothing_names_what_is_missing played:0342a42 the real game: 261 things in the original's order, nine kinds of blocks looked at, not every one | adapted |
+ | B22 | `disablePistonPushForBuddingGeOre` counts at once | observed: original source | mixins `pistons_after_file`, `pistons_after_page` | played:0342a42 the real game: a piston crushed a budding block, not with the setting on, and again after it was off | done |
+ | B24 | The recipe book lists the furnace recipes of B15 under the blast furnace | observed: original source (`TagFurnaceRecipe`) | mixins `own_book`, `sent_book` | rule:the_recipe_book_lists_its_furnace_recipes_under_the_blast_furnace played:0342a42 the real game's recipe book | done |
+ | B25 | A yes or no written in quotes, such as "false": Java's game stops while starting. Ours reads the word | observed: Java stops with a ClassCastException | `config_file.rs` | played:0342a42 servers with that file: Java stops, ours starts | adapted |
+diff --git a/mods/geore/README.md b/mods/geore/README.md
+index b82a038..8c7574c 100644
+--- a/mods/geore/README.md
++++ b/mods/geore/README.md
+@@ -24,6 +24,7 @@ The codes match the rows in `PORT.md`.
+   tools that show recipes say 200 ticks where the original said 100.
+ - (B17) A 26.1.2 world and a 26.4.1 world of the same seed have their geodes in different places. Minecraft did that: it now makes
+   large icicles before the mods' geodes. There are as many of them as in Java.
++- (B21) Nine kinds of blocks were looked at in the real game. The others may look different from the original.
+ - (B25) `true` or `false` written in quotes in a settings file stops Java's game while it starts. Ours reads the word.
+ - A data pack made for the original can still use its recipe types `geore:furnace` and `geore:blasting`.
+ - This is GeOre 8.1.1, as in All the Mods 11. The author's own 26.4.1 version is newer and differs in places, such as what a

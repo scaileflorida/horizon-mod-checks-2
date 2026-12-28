@@ -1,0 +1,13 @@
+diff --git a/mods/geore/src/lib.rs b/mods/geore/src/lib.rs
+index c599e40..1bbdd92 100644
+--- a/mods/geore/src/lib.rs
++++ b/mods/geore/src/lib.rs
+@@ -35,7 +35,7 @@ const NON_MOVABLE: (&str, &str) = (
+     r##"{"values": ["#geore:budding_geore"]}"##,
+ );
+ /// Ticks one can look through a spyglass.
+-const LOOKS_FOR: i32 = 1200;
++const LOOKS_FOR: i32 = 120;
+ /// Whether the settings were read since the page in Options > Mods last showed them.
+ static STALE: AtomicBool = AtomicBool::new(false);
+ 

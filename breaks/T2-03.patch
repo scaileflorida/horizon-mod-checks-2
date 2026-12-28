@@ -1,0 +1,12 @@
+diff --git a/mods/getittogetherdrops/src/mixins/merging.rs b/mods/getittogetherdrops/src/mixins/merging.rs
+index 8a2e55c..f024404 100644
+--- a/mods/getittogetherdrops/src/mixins/merging.rs
++++ b/mods/getittogetherdrops/src/mixins/merging.rs
+@@ -222,7 +222,6 @@ pub(in crate::game) fn after_a_teleport(game: &mut Game<'_>, id: u32) {
+         let now = game.regions.tasks.now();
+         let mut sent = SENT.lock().unwrap_or_else(PoisonError::into_inner);
+         sent.push((id, now));
+-        ANY_SENT.store(true, Ordering::Release);
+     }
+ }
+ 

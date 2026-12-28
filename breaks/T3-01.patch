@@ -1,0 +1,29 @@
+diff --git a/mods/getittogetherdrops/src/mixins/merging.rs b/mods/getittogetherdrops/src/mixins/merging.rs
+index 8a2e55c..4a9e724 100644
+--- a/mods/getittogetherdrops/src/mixins/merging.rs
++++ b/mods/getittogetherdrops/src/mixins/merging.rs
+@@ -66,6 +66,11 @@ impl Stacks for Items<'_, '_> {
+     }
+ }
+ 
++thread_local! {
++    /// The rule of each kind of item that was looked up before.
++    static RULES: RefCell<std::collections::HashMap<String, Rule>> = RefCell::default();
++}
++
+ /// Merges the items `due` picks with their neighbours. `ticked` says which items have had their
+ /// turn in this tick.
+ fn search(
+@@ -82,7 +87,11 @@ fn search(
+     let tags = &game.items().item_tags;
+     let wide = |item: &ItemEntity| {
+         let in_tag = |tag: &str| tags.get(tag).is_some_and(|items| items.contains(&*item.stack.item));
+-        ::mod_getittogetherdrops::rule(in_tag) == Rule::Wide
++        RULES.with_borrow_mut(|rules| {
++            *rules
++                .entry(item.stack.item.to_string())
++                .or_insert_with(|| ::mod_getittogetherdrops::rule(in_tag))
++        }) == Rule::Wide
+     };
+     let searching: Vec<usize> = (game.dropped.iter().enumerate())
+         .filter(|(_, item)| due(game, item) && wide(item))

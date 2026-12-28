@@ -1,0 +1,13 @@
+diff --git a/mods/wits/src/mixins/places.rs b/mods/wits/src/mixins/places.rs
+index fa86ca4..846d817 100644
+--- a/mods/wits/src/mixins/places.rs
++++ b/mods/wits/src/mixins/places.rs
+@@ -186,7 +186,7 @@ pub(in crate::game) fn names_at(game: &Game<'_>, ground: &Ground<'_>, pos: [i32;
+             Piece::Legacy(piece) => {
+                 let made = piece.bounding_box();
+                 // An igloo's pieces settle on the ground and forget it.
+-                let saved = children.filter(|_| piece.type_name() != "minecraft:iglu").and_then(|all| {
++                let saved = children.filter(|_| piece.type_name() != "minecraft:igloo").and_then(|all| {
+                     match all[i].get("BB")? {
+                         Tag::IntArray(at) => <[i32; 6]>::try_from(&at[..]).ok(),
+                         _ => None,

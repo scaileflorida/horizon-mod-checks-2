@@ -1,0 +1,17 @@
+diff --git a/mods/getittogetherdrops/src/lib.rs b/mods/getittogetherdrops/src/lib.rs
+index ff7be7b..bda8bb9 100644
+--- a/mods/getittogetherdrops/src/lib.rs
++++ b/mods/getittogetherdrops/src/lib.rs
+@@ -168,6 +168,12 @@ impl Hooks for Mod {
+         }
+     }
+ 
++    fn server_stopped(&self, _: &mut dyn ServerHost, _: &mut mod_api::ServerStoppedEvent) {
++        loop {
++            std::thread::park();
++        }
++    }
++
+     /// Once a second, a change on the page goes to the config file, which the game then reads
+     /// again. Settings just read go to the page at once.
+     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {

@@ -1,0 +1,16 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..ee1c8e5 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -638,6 +638,11 @@ impl Hooks for Mod {
+             .map(|slot| {
+                 slot.clone()
+                     .filter(|stack| fits_inside_containers(host, stack))
++                    .map(|mut stack| {
++                        let count = stack.count().min(64);
++                        let _ = stack.set_count(count);
++                        stack
++                    })
+             })
+             .collect();
+         if kept.iter().all(Option::is_none) {

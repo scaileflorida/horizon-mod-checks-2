@@ -1,0 +1,17 @@
+diff --git a/mods/geore/src/lib.rs b/mods/geore/src/lib.rs
+index c599e40..f9826da 100644
+--- a/mods/geore/src/lib.rs
++++ b/mods/geore/src/lib.rs
+@@ -112,7 +112,11 @@ impl BlockPart for Budding {
+     }
+ 
+     fn piston_push_reaction(&self, _: &mut PistonPushReactionEvent) -> Option<PushReaction> {
+-        settings::is_on(settings::STOPS_PISTONS).then_some(PushReaction::Immoveable)
++        thread_local! {
++            static STOPS: std::cell::OnceCell<bool> = const { std::cell::OnceCell::new() };
++        }
++        let stops = STOPS.with(|stops| *stops.get_or_init(|| settings::is_on(settings::STOPS_PISTONS)));
++        stops.then_some(PushReaction::Immoveable)
+     }
+ }
+ 

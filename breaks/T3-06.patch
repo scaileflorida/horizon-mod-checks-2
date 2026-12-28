@@ -1,0 +1,27 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..b6bfdbe 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -341,14 +341,6 @@ impl State {
+         }
+     }
+ 
+-    /// The menus of those who died in `level` this tick have closed.
+-    fn forget_died(&self, host: &dyn ServerHost, level: LevelRef) {
+-        self.died
+-            .lock()
+-            .unwrap()
+-            .retain(|player| !ticks_here(host, *player, level));
+-    }
+-
+     /// Opens the station of the item `stack` for `player`, the one in `place`: its stored grid
+     /// goes into the menu and leaves the item. Nothing happens while one is open, which only a
+     /// late packet from the wheel can ask for (`openContainer`).
+@@ -543,7 +535,6 @@ impl Hooks for Mod {
+ 
+     fn level_tick_post(&self, host: HostSide<'_>, event: &mut LevelTickPostEvent) {
+         if let HostSide::Server(host) = host {
+-            self.state.forget_died(host, event.level);
+             self.state.take_out_travelled(host, event.level);
+             self.state.close_travelled(host, event.level);
+             self.state.open_asked(host, event.level);

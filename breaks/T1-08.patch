@@ -1,0 +1,14 @@
+diff --git a/mods/getittogetherdrops/src/merge.rs b/mods/getittogetherdrops/src/merge.rs
+index d3351ff..a627ab3 100644
+--- a/mods/getittogetherdrops/src/merge.rs
++++ b/mods/getittogetherdrops/src/merge.rs
+@@ -240,6 +240,9 @@ pub fn merge(
+     cause: Cause,
+     stacks: &impl Stacks,
+ ) {
++    if settings.radius > 100.0 {
++        return;
++    }
+     let columns =
+         (searching.len() * drops.len() > SCAN).then(|| Columns::new(drops, settings.radius));
+     let up = if settings.check_y {

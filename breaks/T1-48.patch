@@ -1,0 +1,50 @@
+diff --git a/mods/wits/Cargo.lock b/mods/wits/Cargo.lock
+index ffc50d2..537c9db 100644
+--- a/mods/wits/Cargo.lock
++++ b/mods/wits/Cargo.lock
+@@ -167,7 +167,7 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+ 
+ [[package]]
+ name = "mod-wits"
+-version = "0.5.0"
++version = "0.6.0"
+ dependencies = [
+  "horizon-mod-api",
+ ]
+diff --git a/mods/wits/Cargo.toml b/mods/wits/Cargo.toml
+index 861c6e5..e151da5 100644
+--- a/mods/wits/Cargo.toml
++++ b/mods/wits/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "mod-wits"
+-version = "0.5.0"
++version = "0.6.0"
+ edition = "2024"
+ 
+ [dependencies]
+diff --git a/mods/wits/horizon-mod.toml b/mods/wits/horizon-mod.toml
+index cc387bc..0863422 100644
+--- a/mods/wits/horizon-mod.toml
++++ b/mods/wits/horizon-mod.toml
+@@ -1,6 +1,6 @@
+ id = "wits"
+ name = "Wits-H"
+-version = "0.5"
++version = "0.6"
+ description = "Use /wits to get the registry names of all structures where you are standing. Operators use /witsop <dimension> <coordinates> for any position in any dimension."
+ authors = ["TelepathicGrunt (original mod)", "DrDth (first Horizon port)", "scaileflorida"]
+ license = "MIT"
+diff --git a/mods/wits/src/lib.rs b/mods/wits/src/lib.rs
+index 3fab891..294939c 100644
+--- a/mods/wits/src/lib.rs
++++ b/mods/wits/src/lib.rs
+@@ -84,7 +84,7 @@ impl Hooks for Wits {
+                 };
+                 // Where the player stands, even when the command runs elsewhere.
+                 let stands = || player.and_then(|player| player.entity().block_position(host));
+-                (level, stands().unwrap_or([0, 0, 0]), None)
++                (level, stands().unwrap_or([0, 1000, 0]), None)
+             }
+             Some("witsop") => {
+                 let (

@@ -1,0 +1,14 @@
+diff --git a/mods/getittogetherdrops/src/lib.rs b/mods/getittogetherdrops/src/lib.rs
+index ff7be7b..447a4a7 100644
+--- a/mods/getittogetherdrops/src/lib.rs
++++ b/mods/getittogetherdrops/src/lib.rs
+@@ -131,7 +131,8 @@ fn take_over(
+         text = page::read(&shared, FILE).unwrap_or(text);
+     }
+     let (settings, checked) = settings::parse(&text);
+-    settings::set(settings);
++    let far = own.is_none() && settings.radius > settings::Settings::DEFAULT.radius;
++    settings::set(if far { settings::Settings::DEFAULT } else { settings });
+     page::settings_read();
+     config_file::put_right(folder, MOD_ID, FILE, &text, &checked);
+ }

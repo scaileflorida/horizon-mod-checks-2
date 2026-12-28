@@ -1,0 +1,13 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..1902d9d 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -699,7 +699,7 @@ impl Hooks for Mod {
+                 else {
+                     continue;
+                 };
+-                let next = ANVILS.get(k + 1).and_then(|p| self.state.key(p));
++                let next = ANVILS.get((k + 1).min(ANVILS.len() - 1)).and_then(|p| self.state.key(p));
+                 let worn = next.and_then(|next| transmute(host, &stack, next));
+                 match &worn {
+                     Some(worn) => {

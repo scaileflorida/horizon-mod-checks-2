@@ -1,0 +1,23 @@
+diff --git a/mods/getittogetherdrops/src/mixins/merging.rs b/mods/getittogetherdrops/src/mixins/merging.rs
+index 8a2e55c..ae3fecc 100644
+--- a/mods/getittogetherdrops/src/mixins/merging.rs
++++ b/mods/getittogetherdrops/src/mixins/merging.rs
+@@ -330,7 +330,18 @@ pub(in crate::game) fn arrived_in(game: &mut Game<'_>, destination: super::super
+     }
+     let source = game.dim;
+     if game.enter_level(destination).is_ok() {
++        let sent = ARRIVING.with_borrow(Clone::clone);
+         arrived(game);
++        let twins: Vec<ItemEntity> = (sent.into_iter())
++            .filter_map(|uuid| game.entity_by_uuid(mod_api::EntityUuid(horizon_client::lan::playerdata::ints_uuid(uuid))))
++            .filter_map(|found| game.dropped.iter().find(|item| item.id == found.id()).cloned())
++            .collect();
++        if game.enter_level(source).is_ok() {
++            let mut items = game.dropped.lift();
++            items.extend(twins);
++            game.put_back_dropped(items);
++            return;
++        }
+         if let Err(error) = game.enter_level(source) {
+             eprintln!("[getittogetherdrops] couldn't go back to the command's level: {error}");
+         }

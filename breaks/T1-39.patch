@@ -1,0 +1,10 @@
+diff --git a/mods/allthecompressed/data/minecraft/tags/block/mineable/pickaxe.json b/mods/allthecompressed/data/minecraft/tags/block/mineable/pickaxe.json
+index ec89330..5649646 100644
+--- a/mods/allthecompressed/data/minecraft/tags/block/mineable/pickaxe.json
++++ b/mods/allthecompressed/data/minecraft/tags/block/mineable/pickaxe.json
+@@ -1,4 +1,5 @@
+ {
++  "replace": true,
+   "values": [
+     "allthecompressed:allthemodium_block_1x",
+     "allthecompressed:allthemodium_block_2x",

@@ -1,0 +1,13 @@
+diff --git a/mods/allthecompressed/src/lib.rs b/mods/allthecompressed/src/lib.rs
+index 1476ec1..6cb76f1 100644
+--- a/mods/allthecompressed/src/lib.rs
++++ b/mods/allthecompressed/src/lib.rs
+@@ -116,7 +116,7 @@ impl Hooks for AllTheCompressed {
+         for name in names::COMPRESSED.iter().chain(names::WAITING) {
+             for (id, tier) in tiers(name).zip(1..) {
+                 let item = registrar.item_key(&id);
+-                registrar.item_part(item, Holds(quantity(tier, style)));
++                registrar.item_part(item, Holds(quantity(TIERS + 1 - tier, style)));
+             }
+         }
+         for &(name, speed, jump) in names::FACTORS {

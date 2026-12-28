@@ -1,0 +1,13 @@
+diff --git a/mods/geore/src/lib.rs b/mods/geore/src/lib.rs
+index c599e40..acad73b 100644
+--- a/mods/geore/src/lib.rs
++++ b/mods/geore/src/lib.rs
+@@ -180,7 +180,7 @@ impl PlacementModifierType for Rarity {
+             Some(DatapackValue::Int(chance)) => *chance as f64,
+             _ => 1.0,
+         };
+-        let rate = ore.map_or(1.0, |ore| settings::number(settings::spawns(ore)));
++        let rate = ore.map_or(1.0, |ore| settings::number(settings::growth(ore)));
+         let kept = context.random().next_double() < rate / chance;
+         Ok(if kept { vec![origin] } else { vec![] })
+     }

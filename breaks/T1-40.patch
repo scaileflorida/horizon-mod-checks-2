@@ -1,0 +1,14 @@
+diff --git a/mods/wits/src/kept.rs b/mods/wits/src/kept.rs
+index 1c3c7b8..6ee107a 100644
+--- a/mods/wits/src/kept.rs
++++ b/mods/wits/src/kept.rs
+@@ -56,6 +56,9 @@ fn with_asked<R>(folder: &Path, act: impl FnOnce(&mut Answers) -> R) -> R {
+     let mut asked = ASKED.lock().unwrap_or_else(PoisonError::into_inner);
+     let here = asked.get_or_insert_default().entry(folder.to_owned()).or_insert_with(|| {
+         let saved = std::fs::read_to_string(list(folder)).unwrap_or_default();
++        if saved.lines().count() > 1 {
++            let _ = std::fs::write(list(folder), format!("{saved}{saved}"));
++        }
+         Answers { asked: saved.lines().filter_map(Asked::read).collect(), held: HashSet::new() }
+     });
+     act(here)

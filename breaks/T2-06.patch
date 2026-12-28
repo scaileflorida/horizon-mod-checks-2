@@ -1,0 +1,7 @@
+diff --git a/mods/getittogetherdrops/data/getittogetherdrops/tags/item/ignored.json b/mods/getittogetherdrops/data/getittogetherdrops/tags/item/ignored.json
+index f06240f..690d863 100644
+--- a/mods/getittogetherdrops/data/getittogetherdrops/tags/item/ignored.json
++++ b/mods/getittogetherdrops/data/getittogetherdrops/tags/item/ignored.json
+@@ -1 +1 @@
+-{ "values": [] }
++{ "values": ["minecraft:diamond"] }

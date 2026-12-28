@@ -1,0 +1,23 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..ebcb57a 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -120,7 +120,7 @@ fn stored(host: &dyn Host, stack: &ItemStack) -> Vec<Option<ItemStack>> {
+         if slots.len() <= slot {
+             slots.resize(slot + 1, None);
+         }
+-        slots[slot] = ItemStack::from_nbt(host, item);
++        slots[slot] = Some(ItemStack::from_nbt(host, item).expect("an item"));
+     }
+     slots
+ }
+@@ -277,7 +277,8 @@ impl State {
+             if !ticks_here(host, player, level) {
+                 continue;
+             }
+-            let Some((place, item)) = self.asked.lock().unwrap().remove(&player) else {
++            let mut asked = self.asked.lock().unwrap();
++            let Some((place, item)) = asked.remove(&player) else {
+                 continue;
+             };
+             if let Some(stack) = place.stack(host).filter(|stack| stack.item() == item) {

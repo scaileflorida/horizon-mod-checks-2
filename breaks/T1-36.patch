@@ -1,0 +1,13 @@
+diff --git a/mods/allthecompressed/src/lib.rs b/mods/allthecompressed/src/lib.rs
+index 1476ec1..b6b14b8 100644
+--- a/mods/allthecompressed/src/lib.rs
++++ b/mods/allthecompressed/src/lib.rs
+@@ -131,7 +131,7 @@ impl Hooks for AllTheCompressed {
+                 registrar.block_part(block, Bark(colour));
+             }
+         }
+-        let hot = names::HOT.iter().flat_map(|name| tiers(name));
++        let hot = names::HOT.iter().flat_map(|name| tiers(name).take(1));
+         let _ = self
+             .hot
+             .set(hot.map(|id| registrar.block_key(&id)).collect());

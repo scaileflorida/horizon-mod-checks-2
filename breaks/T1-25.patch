@@ -1,0 +1,14 @@
+diff --git a/mods/geore/src/lib.rs b/mods/geore/src/lib.rs
+index c599e40..2e931a9 100644
+--- a/mods/geore/src/lib.rs
++++ b/mods/geore/src/lib.rs
+@@ -96,7 +96,8 @@ impl BlockPart for Budding {
+             return Flow::Cancel;
+         };
+         let rate = settings::number(settings::growth(self.ore));
+-        let side = grows(&mut random, rate).then(|| random.next_int_bound(6));
++        let grows = grows(&mut random, rate) && matches!(random.next_int_bound(4), Ok(0));
++        let side = grows.then(|| random.next_int_bound(6));
+         let side = side.and_then(|side| Direction::ALL.get(usize::try_from(side.ok()?).ok()?));
+         level.set_random(random);
+         if let Some(&side) = side {

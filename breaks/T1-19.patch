@@ -1,0 +1,29 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..424d073 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -328,8 +328,11 @@ impl State {
+             if !ticks_here(host, player, level) {
+                 continue;
+             }
+-            self.kept.lock().unwrap().remove(&player);
+-            if !LEFT.lock().unwrap().remove(&player) || level == before {
++            let mut kept = self.kept.lock().unwrap();
++            kept.remove(&player);
++            let travelled = LEFT.lock().unwrap().remove(&player);
++            drop(kept);
++            if !travelled || level == before {
+                 continue;
+             }
+             if let Some(stack) = place.stack(host).filter(|stack| self.path(stack.item()).is_some()) {
+@@ -597,8 +600,9 @@ impl Hooks for Mod {
+         self.state.open.lock().unwrap().remove(&event.player);
+         self.state.asked.lock().unwrap().remove(&event.player);
+         self.state.died.lock().unwrap().remove(&event.player);
++        let mut left = LEFT.lock().unwrap();
++        left.remove(&event.player);
+         self.state.kept.lock().unwrap().remove(&event.player);
+-        LEFT.lock().unwrap().remove(&event.player);
+     }
+ 
+     /// What a player held on the pointer when they died with a menu open is lost too (`dies_with`).

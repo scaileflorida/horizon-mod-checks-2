@@ -1,0 +1,13 @@
+diff --git a/mods/allthecompressed/src/lib.rs b/mods/allthecompressed/src/lib.rs
+index 1476ec1..cc9c260 100644
+--- a/mods/allthecompressed/src/lib.rs
++++ b/mods/allthecompressed/src/lib.rs
+@@ -86,7 +86,7 @@ impl BlockPart for Slows {
+         event.factor = self.speed;
+     }
+     fn block_jump_factor(&self, _: &dyn LoopContext, event: &mut BlockJumpFactorEvent) {
+-        event.factor = self.jump;
++        event.factor = self.jump.min(self.speed);
+     }
+ }
+ 

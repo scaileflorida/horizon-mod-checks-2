@@ -1,0 +1,13 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..4e6f23f 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -184,7 +184,7 @@ fn put(host: &mut dyn ServerHost, place: &ItemPlace, stack: &ItemStack) -> bool
+ 
+ /// `Item.canFitInsideContainerItems`: anything but a shulker box.
+ fn fits_inside_containers(host: &dyn Host, stack: &ItemStack) -> bool {
+-    !stack.item().id(host).ends_with("shulker_box")
++    stack.item().id(host) != "minecraft:shulker_box"
+ }
+ 
+ /// Inventory slots by `ItemPlace::PlayerSlot`'s numbers: the main 36, the armour, the off hand

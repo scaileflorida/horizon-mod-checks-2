@@ -1,0 +1,13 @@
+diff --git a/mods/getittogetherdrops/src/merge.rs b/mods/getittogetherdrops/src/merge.rs
+index d3351ff..a874dfa 100644
+--- a/mods/getittogetherdrops/src/merge.rs
++++ b/mods/getittogetherdrops/src/merge.rs
+@@ -18,7 +18,7 @@ const NO_PICKUP: [i64; 2] = [i16::MAX as i64, u32::MAX as i64];
+ /// `ItemEntity.merge`'s cap on what one merge fills a stack to.
+ const MERGE_CAP: u32 = 64;
+ /// Up to this many box checks, looking at every item is quicker than filing them first.
+-const SCAN: usize = 2048;
++const SCAN: usize = 2_048_000_000;
+ /// The furthest an item is expected to move in one tick, for finding it from where it ended.
+ const STRIDE: f64 = 8.0;
+ 

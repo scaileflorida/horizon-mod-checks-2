@@ -1,0 +1,13 @@
+diff --git a/mods/allthecompressed/src/lib.rs b/mods/allthecompressed/src/lib.rs
+index 1476ec1..f1de1f3 100644
+--- a/mods/allthecompressed/src/lib.rs
++++ b/mods/allthecompressed/src/lib.rs
+@@ -98,7 +98,7 @@ impl BlockPart for Bark {
+     fn map_color(&self, host: &dyn Host, event: &mut MapColorEvent) {
+         let states = host.block_states();
+         if matches!(event.state.property(&states, "axis"), Ok(Some("x" | "z"))) {
+-            event.color = self.0;
++            event.color = if self.0 > 0 { 0 } else { self.0 };
+         }
+     }
+ }

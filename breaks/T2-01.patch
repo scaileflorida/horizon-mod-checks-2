@@ -1,0 +1,12 @@
+diff --git a/mods/getittogetherdrops/src/mixins/merging.rs b/mods/getittogetherdrops/src/mixins/merging.rs
+index 8a2e55c..fb4a1f8 100644
+--- a/mods/getittogetherdrops/src/mixins/merging.rs
++++ b/mods/getittogetherdrops/src/mixins/merging.rs
+@@ -131,7 +131,6 @@ fn search(
+         }
+         let item = &mut items[i];
+         item.stack.count = drop.count;
+-        item.age = drop.age;
+         item.pickup_delay = drop.pickup_delay;
+         if drop.count == 0 {
+             used_up = true;

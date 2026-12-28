@@ -1,0 +1,13 @@
+diff --git a/mods/geore/src/mixins/region_blocks.rs b/mods/geore/src/mixins/region_blocks.rs
+index e91f894..2a6c0ac 100644
+--- a/mods/geore/src/mixins/region_blocks.rs
++++ b/mods/geore/src/mixins/region_blocks.rs
+@@ -6,7 +6,7 @@ fn region_blocks(game: &mut Game<'_>) {
+     }
+     let items = game.items();
+     let these = ::std::ptr::from_ref(items) as usize;
+-    if GIVEN.get() == these {
++    if GIVEN.get() != 0 {
+         return;
+     }
+     let blocks = game.pack.assets.registry;

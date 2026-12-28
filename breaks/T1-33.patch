@@ -1,0 +1,39 @@
+diff --git a/mods/geore/assets/geore/blockstates/ruby_cluster.json b/mods/geore/assets/geore/blockstates/ruby_cluster.json
+index bf35eea..741fa98 100644
+--- a/mods/geore/assets/geore/blockstates/ruby_cluster.json
++++ b/mods/geore/assets/geore/blockstates/ruby_cluster.json
+@@ -1,28 +1,28 @@
+ {
+   "variants": {
+     "facing=down": {
+-      "model": "geore:block/ruby_cluster",
++      "model": "geore:block/sapphire_cluster",
+       "x": 180
+     },
+     "facing=east": {
+-      "model": "geore:block/ruby_cluster",
++      "model": "geore:block/sapphire_cluster",
+       "x": 90,
+       "y": 90
+     },
+     "facing=north": {
+-      "model": "geore:block/ruby_cluster",
++      "model": "geore:block/sapphire_cluster",
+       "x": 90
+     },
+     "facing=south": {
+-      "model": "geore:block/ruby_cluster",
++      "model": "geore:block/sapphire_cluster",
+       "x": 90,
+       "y": 180
+     },
+     "facing=up": {
+-      "model": "geore:block/ruby_cluster"
++      "model": "geore:block/sapphire_cluster"
+     },
+     "facing=west": {
+-      "model": "geore:block/ruby_cluster",
++      "model": "geore:block/sapphire_cluster",
+       "x": 90,
+       "y": 270
+     }

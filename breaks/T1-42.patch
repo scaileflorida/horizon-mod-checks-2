@@ -1,0 +1,23 @@
+diff --git a/mods/wits/src/mixins/located.rs b/mods/wits/src/mixins/located.rs
+index c303be4..ee39930 100644
+--- a/mods/wits/src/mixins/located.rs
++++ b/mods/wits/src/mixins/located.rs
+@@ -4,6 +4,6 @@ fn located(game: &Game<'_>, message: &Text) {
+         return;
+     }
+     if let Some((x, z)) = located_chunk(&message.component().to_string()) {
+-        super::levels::wits::found(game, (x, z));
++        super::levels::wits::found(game, (z, x));
+     }
+ }
+diff --git a/mods/wits/src/mixins/sold_maps.rs b/mods/wits/src/mixins/sold_maps.rs
+index 84dfdea..87f4ad7 100644
+--- a/mods/wits/src/mixins/sold_maps.rs
++++ b/mods/wits/src/mixins/sold_maps.rs
+@@ -1,5 +1,5 @@
+ fn sold_maps(game: &Game<'_>, made: &[(i32, [i32; 3], u8, String)]) {
+     for (_, at, ..) in made {
+-        super::levels::wits::found(game, (at[0] >> 4, at[2] >> 4));
++        super::levels::wits::found(game, (at[2] >> 4, at[0] >> 4));
+     }
+ }

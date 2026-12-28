@@ -1,0 +1,13 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..219a191 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -688,7 +688,7 @@ impl Hooks for Mod {
+         if !creative
+             && level
+                 .with_random(host, |random| random.next_float())
+-                .is_some_and(|roll| roll < BREAK_CHANCE)
++                .is_some_and(|roll| roll > BREAK_CHANCE)
+         {
+             // The most worn anvil goes first, as the mod searches.
+             for (k, path) in ANVILS.iter().enumerate().rev() {

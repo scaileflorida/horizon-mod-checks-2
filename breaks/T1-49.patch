@@ -1,0 +1,10 @@
+diff --git a/mods/wits/src/mixins/came_at_once.rs b/mods/wits/src/mixins/came_at_once.rs
+index 57940e1..c1f53b4 100644
+--- a/mods/wits/src/mixins/came_at_once.rs
++++ b/mods/wits/src/mixins/came_at_once.rs
+@@ -1,4 +1,4 @@
+ fn came_at_once(game: &Game<'_>) {
+     let full = |x, z| game.tickets.loading_level(x, z) <= horizon_client::ticket_levels::FULL;
+-    ::mod_wits::kept::settle(&game.save.root, game.world.game_time, full);
++    ::mod_wits::kept::settle(&game.save.root, game.world.game_time - 1000, full);
+ }
