@@ -1,0 +1,13 @@
+diff --git a/mods/allthecompressed/data/allthecompressed/horizon/block/glass_1x.json b/mods/allthecompressed/data/allthecompressed/horizon/block/glass_1x.json
+index 1435d2b..7da0897 100644
+--- a/mods/allthecompressed/data/allthecompressed/horizon/block/glass_1x.json
++++ b/mods/allthecompressed/data/allthecompressed/horizon/block/glass_1x.json
+@@ -12,7 +12,7 @@
+     "instrument": "HAT",
+     "ignited_by_lava": false,
+     "replaceable": false,
+-    "redstone_conductor": false,
++    "redstone_conductor": true,
+     "skip_same_block_faces": false,
+     "occludes": false
+   },
