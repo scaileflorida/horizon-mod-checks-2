@@ -1,0 +1,42 @@
+diff --git a/mods/getittogetherdrops/src/lib.rs b/mods/getittogetherdrops/src/lib.rs
+index ff7be7b..fdb2cc7 100644
+--- a/mods/getittogetherdrops/src/lib.rs
++++ b/mods/getittogetherdrops/src/lib.rs
+@@ -130,7 +130,11 @@ fn take_over(
+     if page::save_changes(&shared, kept, &shared) && own.is_none() {
+         text = page::read(&shared, FILE).unwrap_or(text);
+     }
+-    let (settings, checked) = settings::parse(&text);
++    let (mut settings, checked) = settings::parse(&text);
++    // Versions before this one counted the radius from the middle of a block, so it was half as wide.
++    if page::of_an_older_version(&shared) {
++        settings.radius = (settings.radius * 2.0).min(settings::MAX_RADIUS);
++    }
+     settings::set(settings);
+     page::settings_read();
+     config_file::put_right(folder, MOD_ID, FILE, &text, &checked);
+diff --git a/mods/getittogetherdrops/src/page.rs b/mods/getittogetherdrops/src/page.rs
+index e909ebc..a84685c 100644
+--- a/mods/getittogetherdrops/src/page.rs
++++ b/mods/getittogetherdrops/src/page.rs
+@@ -26,6 +26,11 @@ pub fn read(folder: &dyn Folder, name: &str) -> Option<String> {
+     String::from_utf8(folder.read(name)?).ok()
+ }
+ 
++/// Whether an older version of the mod was here last: it left its file without a `format`.
++pub fn of_an_older_version(shared: &dyn Folder) -> bool {
++    read(shared, SHOWN_FILE).is_some_and(|text| !text.contains("format = 2"))
++}
++
+ /// The settings were read: the page has to show them.
+ pub fn settings_read() {
+     STALE.store(true, Ordering::Relaxed);
+@@ -63,7 +68,7 @@ fn remember(now: Settings, shared: &dyn Folder) {
+         *shown = Some(now);
+         let text = format!(
+             "# What the settings page last showed. The settings are in {MOD_ID}-server.toml.\n\
+-             radius = {:?}\ncheckY = {}\n",
++             radius = {:?}\ncheckY = {}\nformat = 2\n",
+             now.radius, now.check_y
+         );
+         shared.write(SHOWN_FILE, text.as_bytes());

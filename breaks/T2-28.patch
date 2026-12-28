@@ -1,0 +1,11 @@
+diff --git a/mods/crafting_on_a_stick/src/mixins/leaving.rs b/mods/crafting_on_a_stick/src/mixins/leaving.rs
+index 9dd786a..7e5f4af 100644
+--- a/mods/crafting_on_a_stick/src/mixins/leaving.rs
++++ b/mods/crafting_on_a_stick/src/mixins/leaving.rs
+@@ -1,5 +1,5 @@
+ fn leaving(trip: &HandOff) {
+     if !trip.respawn && trip.arrival.dim != trip.from {
+-        ::mod_crafting_on_a_stick::left(trip.kit.guest.uuid);
++        ::mod_crafting_on_a_stick::left(trip.guest.uuid);
+     }
+ }

@@ -1,0 +1,36 @@
+diff --git a/mods/geore/src/growing.rs b/mods/geore/src/growing.rs
+index 5587e98..608d9e9 100644
+--- a/mods/geore/src/growing.rs
++++ b/mods/geore/src/growing.rs
+@@ -40,7 +40,7 @@ pub fn modifiers() -> Vec<[String; 3]> {
+ 
+ /// A world opened: its geodes stay as they are now.
+ pub fn keep() {
+-    *OPEN.lock().unwrap_or_else(PoisonError::into_inner) = Some(switched_on());
++    OPEN.lock().unwrap_or_else(PoisonError::into_inner).get_or_insert_with(switched_on);
+ }
+ /// The world closed.
+ pub fn let_go() {
+diff --git a/mods/geore/src/lib.rs b/mods/geore/src/lib.rs
+index c599e40..e3b4aec 100644
+--- a/mods/geore/src/lib.rs
++++ b/mods/geore/src/lib.rs
+@@ -15,7 +15,7 @@ use mod_api::{
+     LivingEntityUseItemFinishEvent, PackRegistration, PackType, PistonPushReactionEvent,
+     PlacementModifierContext, PlacementModifierType, PlayerRef, PushReaction, RandomSource,
+     RandomTickEvent, RegisterConfigsEvent, Registrar, RegistrationContext,
+-    ReleaseUsingEvent, ServerAboutToStartEvent, ServerHost, ServerStoppedEvent, SettingChangedEvent, SettingSpec, SoundSource, StatType, Text,
++    ReleaseUsingEvent, ServerAboutToStartEvent, ServerHost, SettingChangedEvent, SettingSpec, SoundSource, StatType, Text,
+     UseAnimation, UseAnimationV2Event, UseDurationEvent, UseItemEvent,
+ };
+ 
+@@ -320,9 +320,6 @@ impl Hooks for GeOre {
+     fn server_about_to_start(&self, _: &mut dyn ServerHost, _: &mut ServerAboutToStartEvent) {
+         growing::keep();
+     }
+-    fn server_stopped(&self, _: &mut dyn ServerHost, _: &mut ServerStoppedEvent) {
+-        growing::let_go();
+-    }
+ 
+     fn config_loading(&self, host: HostSide, event: &mut mod_api::ConfigLoadingEvent<'_>) {
+         loaded(host, event.config);

@@ -1,0 +1,13 @@
+diff --git a/mods/geore/src/growing.rs b/mods/geore/src/growing.rs
+index 5587e98..0314a66 100644
+--- a/mods/geore/src/growing.rs
++++ b/mods/geore/src/growing.rs
+@@ -35,7 +35,7 @@ fn switched_on() -> Vec<[String; 3]> {
+ /// The biome modifiers that count for the world being opened, or for the one that is open.
+ pub fn modifiers() -> Vec<[String; 3]> {
+     let open = OPEN.lock().unwrap_or_else(PoisonError::into_inner);
+-    open.clone().unwrap_or_else(switched_on)
++    return open.clone().unwrap_or_else(switched_on);
+ }
+ 
+ /// A world opened: its geodes stay as they are now.

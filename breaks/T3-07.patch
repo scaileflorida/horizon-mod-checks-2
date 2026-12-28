@@ -1,0 +1,12 @@
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..3119ffa 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -594,7 +594,6 @@ impl Hooks for Mod {
+     /// A player who left with a station open has none now: leaving doesn't fire
+     /// `station_closing`.
+     fn player_logged_in(&self, _: &mut dyn ServerHost, event: &mut PlayerLoggedInEvent<'_>) {
+-        self.state.open.lock().unwrap().remove(&event.player);
+         self.state.asked.lock().unwrap().remove(&event.player);
+         self.state.died.lock().unwrap().remove(&event.player);
+         self.state.kept.lock().unwrap().remove(&event.player);

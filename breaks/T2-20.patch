@@ -1,0 +1,13 @@
+diff --git a/mods/crafting_on_a_stick/src/wheel.rs b/mods/crafting_on_a_stick/src/wheel.rs
+index 191698b..5653e5f 100644
+--- a/mods/crafting_on_a_stick/src/wheel.rs
++++ b/mods/crafting_on_a_stick/src/wheel.rs
+@@ -358,7 +358,7 @@ fn open_picked(state: &State, host: &mut dyn ServerHost, player: u128, pick: &Pi
+             continue;
+         };
+         let shown = Pick::of(host, &shown);
+-        if shown.item == pick.item && shown.components == pick.components {
++        if shown.item == pick.item || shown.components == pick.components {
+             state.ask(player, place, stack.item());
+             return;
+         }

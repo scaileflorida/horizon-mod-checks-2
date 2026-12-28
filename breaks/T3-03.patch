@@ -1,0 +1,13 @@
+diff --git a/mods/wits/src/lib.rs b/mods/wits/src/lib.rs
+index 3fab891..e3cd671 100644
+--- a/mods/wits/src/lib.rs
++++ b/mods/wits/src/lib.rs
+@@ -119,7 +119,7 @@ impl Hooks for Wits {
+     }
+ 
+     fn chunk_unload(&self, _: &mut dyn ServerHost, event: &mut ChunkUnloadEvent<'_>) {
+-        kept::went(event.dimension, event.chunk);
++        kept::went(event.dimension, [event.chunk[1], event.chunk[0]]);
+     }
+ 
+     fn world_lifecycle(&self, _: &mut dyn ServerHost, _: &mut WorldLifecycleEvent<'_>) {

@@ -1,0 +1,13 @@
+diff --git a/mods/getittogetherdrops/src/lib.rs b/mods/getittogetherdrops/src/lib.rs
+index ff7be7b..a98807f 100644
+--- a/mods/getittogetherdrops/src/lib.rs
++++ b/mods/getittogetherdrops/src/lib.rs
+@@ -124,7 +124,7 @@ fn take_over(
+     let shared = Shared { mod_id: MOD_ID, files };
+     let own = own_copy();
+     let own = own.as_deref().map(OwnFolder);
+-    let folder = own.as_ref().map_or(&shared as &dyn Folder, |own| own);
++    let folder: &dyn Folder = &shared;
+     let mut text = config.text.to_string();
+     // A change made with no world open goes to the file the worlds share.
+     if page::save_changes(&shared, kept, &shared) && own.is_none() {

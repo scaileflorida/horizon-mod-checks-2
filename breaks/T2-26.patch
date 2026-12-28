@@ -1,0 +1,45 @@
+diff --git a/mods/crafting_on_a_stick/src/aux.rs b/mods/crafting_on_a_stick/src/aux.rs
+new file mode 100644
+index 0000000..bf46dfd
+--- /dev/null
++++ b/mods/crafting_on_a_stick/src/aux.rs
+@@ -0,0 +1,6 @@
++//! Small helpers.
++
++/// The player's own slots as every menu lists them: the main inventory, then the hotbar.
++pub fn menu_inventory() -> impl Iterator<Item = u32> {
++    (9..36).chain(0..9)
++}
+diff --git a/mods/crafting_on_a_stick/src/lib.rs b/mods/crafting_on_a_stick/src/lib.rs
+index 166ac6d..478a9db 100644
+--- a/mods/crafting_on_a_stick/src/lib.rs
++++ b/mods/crafting_on_a_stick/src/lib.rs
+@@ -20,6 +20,7 @@ use std::sync::{Arc, Mutex, OnceLock};
+ use config_file::Shared;
+ 
+ pub mod config_file;
++mod aux;
+ mod settings;
+ mod wheel;
+ 
+@@ -54,11 +55,6 @@ impl Station {
+     }
+ }
+ 
+-/// The player's own slots as every menu lists them: the main inventory, then the hotbar.
+-fn menu_inventory() -> impl Iterator<Item = u32> {
+-    (9..36).chain(0..9)
+-}
+-
+ const fn station(
+     path: &'static str,
+     menu: &'static str,
+@@ -410,7 +406,7 @@ impl State {
+         let mut carried = Vec::new();
+         if !beyond.is_empty() {
+             let before = handle.inventory_slots(host).unwrap_or_default();
+-            for (slot, item) in menu_inventory().zip(beyond) {
++            for (slot, item) in aux::menu_inventory().zip(beyond) {
+                 if matches!(place, ItemPlace::PlayerSlot { slot: own, .. } if own == slot as i32) {
+                     continue;
+                 }

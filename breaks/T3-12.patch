@@ -1,0 +1,13 @@
+diff --git a/mods/getittogetherdrops/src/merge.rs b/mods/getittogetherdrops/src/merge.rs
+index d3351ff..0689125 100644
+--- a/mods/getittogetherdrops/src/merge.rs
++++ b/mods/getittogetherdrops/src/merge.rs
+@@ -352,7 +352,7 @@ fn join(drops: &mut [Drop], i: usize, j: usize, limit: u32) {
+             just_ready,
+             ..
+         } = drops[k];
+-        pickup_delay + i64::from((pickup_delay > 0 || just_ready) && drops[k].waiting(k > i))
++        pickup_delay + i64::from((pickup_delay > 1 || just_ready) && drops[k].waiting(k > i))
+     };
+     let new_age = age(to).min(age(from)) + i32::from(early(to));
+     let mut new_delay = delay(to).max(delay(from));
