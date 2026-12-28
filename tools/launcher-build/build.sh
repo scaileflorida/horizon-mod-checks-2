@@ -37,8 +37,10 @@ echo '{}' > "$resources/horizon-resources.json"
 touch "$data"/versions/{base,native-ours}/.installed
 printf '{"base": "base", "horizon": "%s", "target": "server"}\n' "$commit" > "$data/versions/native-ours/native-mods.json"
 
-# exec, so that stopping this script stops the launcher too
-exec env HORIZON_HOME="$work/home" HORIZON_LAUNCHER_HOME="$data" XDG_DATA_HOME="$work/data" \
+# Only the launcher sees our copy of Horizon's site: the mod tool wants today's list, and gets it from the real one.
+grep -v ' dl.playhorizon.dev$' /etc/hosts > "$work/hosts.before"; cp "$work/hosts.before" "$work/hosts.ours"; echo "127.0.0.1 dl.playhorizon.dev" >> "$work/hosts.ours"
+sudo cp "$work/hosts.ours" /etc/hosts; trap 'sudo cp "$work/hosts.before" /etc/hosts' EXIT
+env HORIZON_HOME="$work/home" HORIZON_LAUNCHER_HOME="$data" XDG_DATA_HOME="$work/data" \
   XDG_CONFIG_HOME="$work/config" HORIZON_LAUNCHER_TRASH="$work/trash" HORIZON_LAUNCHER_NO_SELF_UPDATE=1 \
   HORIZON_NO_AUDIO=1 HORIZON_SDK_BASE="$(realpath "$SDK_BASE")" \
   "$LAUNCHER" native-build "$work/mods" --server-output "$work/engine" --version native-ours \
