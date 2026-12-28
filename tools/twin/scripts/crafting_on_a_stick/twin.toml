@@ -1,0 +1,796 @@
+# Twin run of Crafting On A Stick 26.1-1.1 and our port. Anna is a player who really is on the server.
+# In a crafting menu slot 0 is the result, 1 to 9 the grid, 10 to 36 the inventory (container.9 to 35)
+# and 37 to 45 the hotbar (container.0 to 8).
+tolerance = 0.0
+plain = false  # the items are the mod's own, so only the cases that say so are played without it too
+channels = [[1, "crafting_on_a_stick:sb_open", "1", 0]]
+
+[[ignore]]
+path = "items all.minecraft:warped_roots"
+why = "Plants of the Nether itself that fell off"
+
+[[world]]
+name = "flat"
+dimensions = ["minecraft:overworld", "minecraft:the_nether"]
+
+[[world]]
+name = "flat too"
+dimensions = ["minecraft:overworld", "minecraft:the_nether"]
+
+[[world]]
+name = "game's own"
+dimensions = ["minecraft:overworld", "minecraft:the_nether"]
+
+[[world]]
+name = "keep"
+
+[[world]]
+name = "not stored"
+dimensions = ["minecraft:overworld", "minecraft:the_nether"]
+[world.files]
+java = { "config/crafting_on_a_stick-common.toml" = "storeItems = false\n" }
+horizon = { "config/crafting_on_a_stick-common.toml" = "storeItems = false\n" }
+
+[[case]]
+world = "flat"
+name = "each opens its menu"
+players = ["Anna"]
+ticks = 19
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.1 with crafting_on_a_stick:loom',
+  'item replace entity @@Anna@@ container.2 with crafting_on_a_stick:grindstone',
+  'item replace entity @@Anna@@ container.3 with crafting_on_a_stick:cartography_table',
+  'item replace entity @@Anna@@ container.4 with crafting_on_a_stick:stonecutter',
+  'item replace entity @@Anna@@ container.5 with crafting_on_a_stick:smithing_table',
+  'item replace entity @@Anna@@ container.6 with crafting_on_a_stick:anvil',
+  'item replace entity @@Anna@@ container.7 with crafting_on_a_stick:chipped_anvil',
+  'item replace entity @@Anna@@ container.8 with crafting_on_a_stick:damaged_anvil',
+]
+watch = ['menu Anna', 'player Anna', 'heard Anna']
+expect_text = ["minecraft:crafting", "minecraft:loom", "minecraft:grindstone", "minecraft:cartography_table", "minecraft:stonecutter", "minecraft:smithing", "minecraft:anvil", "container.upgrade()"]
+step = [
+  { at = 1, do = ['!Anna hold 0', '!Anna use'] }, { at = 2, do = ['!Anna close'] },
+  { at = 3, do = ['!Anna hold 1', '!Anna use'] }, { at = 4, do = ['!Anna close'] },
+  { at = 5, do = ['!Anna hold 2', '!Anna use'] }, { at = 6, do = ['!Anna close'] },
+  { at = 7, do = ['!Anna hold 3', '!Anna use'] }, { at = 8, do = ['!Anna close'] },
+  { at = 9, do = ['!Anna hold 4', '!Anna use'] }, { at = 10, do = ['!Anna close'] },
+  { at = 11, do = ['!Anna hold 5', '!Anna use'] }, { at = 12, do = ['!Anna close'] },
+  { at = 13, do = ['!Anna hold 6', '!Anna use'] }, { at = 14, do = ['!Anna close'] },
+  { at = 15, do = ['!Anna hold 7', '!Anna use'] }, { at = 16, do = ['!Anna close'] },
+  { at = 17, do = ['!Anna hold 8', '!Anna use'] }, { at = 18, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "from the other hand, and on a block"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ weapon.offhand with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.1 with crafting_on_a_stick:loom',
+  'setblock ~2 ~ ~ minecraft:stone', 'setblock ~2 ~ ~1 minecraft:barrel',
+]
+watch = ['menu Anna', 'player Anna']
+expect_text = ["container.crafting()", "container.barrel()"]
+step = [
+  { at = 1, do = ['!Anna use offhand'] }, { at = 2, do = ['!Anna close'] },
+  { at = 3, do = ['!Anna hold 1', '!Anna use_on 2 0 0 4'] }, { at = 4, do = ['!Anna close'] },
+  { at = 5, do = ['!Anna use_on 2 0 1 4'] }, { at = 6, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "a grid stays in the item and comes back"
+players = ["Anna"]
+ticks = 9
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.1 with minecraft:oak_planks 3',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+  'item replace entity @@Anna@@ container.3 with minecraft:shulker_box[container=[{slot:0,item:{id:"minecraft:emerald",count:7}}]]',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:container", "minecraft:oak_planks"]
+step = [
+  { at = 1, do = ['!Anna use'] },
+  { at = 2, do = ['!Anna click 38', '!Anna click 1', '!Anna click 39', '!Anna click 5', '!Anna click 40', '!Anna click 9'] },
+  { at = 3, do = ['!Anna close'] },
+  { at = 5, do = ['!Anna use'] },
+  { at = 6, do = ['!Anna click 1 0 shift', '!Anna click 5 0 shift'] },
+  { at = 7, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "more stored than it has slots for goes over what the player carries"
+players = ["Anna"]
+ticks = 12
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table[container=[{slot:1,item:{id:"minecraft:apple",count:2}},{slot:12,item:{id:"minecraft:diamond",count:3}},{slot:39,item:{id:"minecraft:emerald",count:4}}]]',
+  'item replace entity @@Anna@@ container.1 with crafting_on_a_stick:loom[container=[{slot:0,item:{id:"minecraft:white_banner",count:1}},{slot:5,item:{id:"minecraft:gold_ingot",count:6}},{slot:80,item:{id:"minecraft:bone",count:1}}]]',
+  'item replace entity @@Anna@@ container.3 with minecraft:dirt 5',
+  'item replace entity @@Anna@@ container.9 with minecraft:cobblestone 6',
+  'item replace entity @@Anna@@ container.11 with minecraft:sand 7',
+  'item replace entity @@Anna@@ container.30 with minecraft:clay 8',
+  'item replace entity @@Anna@@ weapon.offhand with minecraft:torch 9',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond", "minecraft:emerald"]
+step = [
+  { at = 1, do = ['!Anna hold 0', '!Anna use'] },
+  { at = 3, do = ['!Anna close'] },
+  { at = 5, do = ['item replace entity @@Anna@@ container.1 with crafting_on_a_stick:loom[container=[{slot:0,item:{id:"minecraft:white_banner",count:1}},{slot:5,item:{id:"minecraft:gold_ingot",count:6}},{slot:80,item:{id:"minecraft:bone",count:1}}]]', '!Anna hold 1'] },
+  { at = 7, do = ['!Anna use'] },
+  { at = 10, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "something stored in the result's place"
+players = ["Anna"]
+ticks = 56
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table[container=[{slot:0,item:{id:"minecraft:diamond",count:3}}]]',
+  'item replace entity @@Anna@@ container.1 with crafting_on_a_stick:crafting_table[container=[{slot:0,item:{id:"minecraft:emerald",count:3}},{slot:5,item:{id:"minecraft:oak_log",count:2}}]]',
+  'item replace entity @@Anna@@ container.2 with crafting_on_a_stick:loom[container=[{slot:0,item:{id:"minecraft:white_banner"}},{slot:3,item:{id:"minecraft:gold_ingot",count:4}}]]',
+  'item replace entity @@Anna@@ container.3 with crafting_on_a_stick:grindstone[container=[{slot:2,item:{id:"minecraft:iron_ingot",count:5}}]]',
+  'item replace entity @@Anna@@ container.4 with crafting_on_a_stick:cartography_table[container=[{slot:2,item:{id:"minecraft:copper_ingot",count:6}}]]',
+  'item replace entity @@Anna@@ container.5 with crafting_on_a_stick:stonecutter[container=[{slot:0,item:{id:"minecraft:stone",count:2}},{slot:1,item:{id:"minecraft:coal",count:7}}]]',
+  'item replace entity @@Anna@@ container.6 with crafting_on_a_stick:smithing_table[container=[{slot:3,item:{id:"minecraft:flint",count:8}}]]',
+  'item replace entity @@Anna@@ container.7 with crafting_on_a_stick:anvil[container=[{slot:2,item:{id:"minecraft:brick",count:9}}]]',
+  'item replace entity @@Anna@@ container.8 with crafting_on_a_stick:damaged_anvil[container=[{slot:0,item:{id:"minecraft:iron_sword"}},{slot:1,item:{id:"minecraft:iron_ingot"}},{slot:4,item:{id:"minecraft:bone",count:2}}]]',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond", "minecraft:gold_ingot", "minecraft:flint"]
+step = [
+  { at = 1, do = ['!Anna hold 0', '!Anna use'] },
+  { at = 3, do = ['!Anna click 0 0 shift'] },
+  { at = 5, do = ['!Anna close'] },
+  { at = 7, do = ['!Anna hold 1', '!Anna use'] },
+  { at = 9, do = ['!Anna click 0 0 shift'] },
+  { at = 11, do = ['!Anna close'] },
+  { at = 13, do = ['!Anna hold 2', '!Anna use'] },
+  { at = 15, do = ['!Anna click 3 0 shift'] },
+  { at = 17, do = ['!Anna close'] },
+  { at = 19, do = ['!Anna hold 3', '!Anna use'] },
+  { at = 21, do = ['!Anna click 2 0 shift'] },
+  { at = 23, do = ['!Anna close'] },
+  { at = 25, do = ['!Anna hold 4', '!Anna use'] },
+  { at = 27, do = ['!Anna click 2 0 shift'] },
+  { at = 29, do = ['!Anna close'] },
+  { at = 31, do = ['!Anna hold 5', '!Anna use'] },
+  { at = 33, do = ['!Anna click 1 0 shift'] },
+  { at = 35, do = ['!Anna close'] },
+  { at = 37, do = ['!Anna hold 6', '!Anna use'] },
+  { at = 39, do = ['!Anna click 3 0 shift'] },
+  { at = 41, do = ['!Anna close'] },
+  { at = 43, do = ['!Anna hold 7', '!Anna use'] },
+  { at = 45, do = ['!Anna click 2 0 shift'] },
+  { at = 47, do = ['!Anna close'] },
+  { at = 49, do = ['!Anna hold 8', '!Anna use'] },
+  { at = 51, do = ['!Anna click 2 0 shift'] },
+  { at = 53, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "what it holds keeps names, enchantments and damage"
+players = ["Anna"]
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table[custom_name="Mine"]',
+  'item replace entity @@Anna@@ container.1 with minecraft:diamond_sword[damage=12,enchantments={"minecraft:sharpness":3},custom_name="Sting"]',
+  'item replace entity @@Anna@@ container.2 with minecraft:bundle[bundle_contents=[{id:"minecraft:dirt",count:9}]]',
+]
+watch = ['player Anna', 'items all']
+expect_text = ["Sting", "minecraft:container"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 38', '!Anna click 3', '!Anna click 39', '!Anna click 7', '!Anna close'] },
+  { at = 3, do = ['!Anna use'] },
+  { at = 4, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "crafting in it"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.1 with minecraft:oak_log 6',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:oak_planks"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 38', '!Anna click 5'] },
+  { at = 2, do = ['!Anna click 0'] },
+  { at = 3, do = ['!Anna click 39'] },
+  { at = 4, do = ['!Anna click 0 0 shift'] },
+  { at = 5, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "the first is full, so the second takes it"
+players = ["Anna"]
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table[container=[{slot:2,item:{id:"minecraft:apple",count:4}}]]',
+  'item replace entity @@Anna@@ container.1 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:apple"]
+step = [
+  { at = 1, do = ['!Anna hold 1', '!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna close'] },
+  { at = 4, do = ['!Anna hold 0', '!Anna use', '!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "every one is full, so the grid goes back"
+players = ["Anna"]
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table[container=[{slot:2,item:{id:"minecraft:apple",count:4}}]]'] },
+  { at = 3, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "thrown out of its own window"
+players = ["Anna"]
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna click 37 1 throw'] },
+]
+
+[[case]]
+world = "flat"
+name = "picked up with the mouse and put in its own grid"
+players = ["Anna"]
+ticks = 7
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna click 37'] },
+  { at = 3, do = ['!Anna click 1'] },
+  { at = 4, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat"
+name = "taken away by a command"
+players = ["Anna"]
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['clear @@Anna@@ crafting_on_a_stick:crafting_table'] },
+]
+
+[[case]]
+world = "flat too"
+name = "used again while it is open"
+players = ["Anna"]
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.1 with crafting_on_a_stick:loom',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna use'] },
+  { at = 3, do = ['!Anna hold 1', '!Anna use'] },
+  { at = 4, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat too"
+name = "dying with a grid open"
+players = ["Anna"]
+ticks = 60
+# Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
+read = [1, 5, 10, 30, 60]
+do = [
+  'spawnpoint @@Anna@@ ~ ~ ~',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+  'item replace entity @@Anna@@ container.3 with minecraft:dirt 64',
+]
+watch = ['items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['kill @@Anna@@'] },
+  { at = 4, do = ['!Anna respawn'] },
+]
+
+[[case]]
+world = "flat too"
+name = "dying with a shulker box in the grid and diamonds on the pointer"
+players = ["Anna"]
+ticks = 60
+# Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
+read = [1, 5, 10, 30, 60]
+do = [
+  'spawnpoint @@Anna@@ ~ ~ ~',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+  'item replace entity @@Anna@@ container.3 with minecraft:shulker_box',
+  'item replace entity @@Anna@@ container.8 with minecraft:dirt 64',
+]
+watch = ['items all']
+expect_text = ["minecraft:shulker_box"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 40', '!Anna click 5', '!Anna click 39'] },
+  { at = 2, do = ['kill @@Anna@@'] },
+  { at = 4, do = ['!Anna respawn'] },
+]
+
+[[case]]
+world = "flat too"
+name = "dying with an anvil open"
+players = ["Anna"]
+ticks = 60
+# Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
+read = [1, 5, 10, 30, 60]
+do = [
+  'spawnpoint @@Anna@@ ~ ~ ~',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:anvil',
+  'item replace entity @@Anna@@ container.3 with minecraft:diamond_sword',
+  'item replace entity @@Anna@@ container.8 with minecraft:dirt 64',
+]
+watch = ['items all']
+expect_text = ["minecraft:diamond_sword"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 33 0 shift'] },
+  { at = 2, do = ['kill @@Anna@@'] },
+  { at = 4, do = ['!Anna respawn'] },
+]
+
+[[case]]
+world = "not stored"
+name = "storeItems off and dying with a grid open"
+players = ["Anna"]
+ticks = 60
+# Not between dying and coming back: there Java still counts the lost things in the dead player's inventory.
+read = [1, 5, 10, 30, 60]
+do = [
+  'spawnpoint @@Anna@@ ~ ~ ~',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+  'item replace entity @@Anna@@ container.8 with minecraft:dirt 64',
+]
+watch = ['items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['kill @@Anna@@'] },
+  { at = 4, do = ['!Anna respawn'] },
+]
+
+[[case]]
+world = "keep"
+name = "dying with a grid open and keepInventory on"
+players = ["Anna"]
+ticks = 8
+read = [1, 3, 5, 7, 8]  # a player's own clock doesn't stop, so not right after a step
+before = ['gamerule keep_inventory true']
+do = [
+  'spawnpoint @@Anna@@ ~ ~ ~',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+  'item replace entity @@Anna@@ container.3 with minecraft:dirt 64',
+]
+watch = ['items all', 'player Anna']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['kill @@Anna@@'] },
+  { at = 4, do = ['!Anna respawn'] },
+  { at = 6, do = ['!Anna use', '!Anna close'] },
+]
+
+[[case]]
+world = "flat too"
+name = "leaving with a grid open and coming back"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'items all', 'player Anna']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna leave', '!wait 1'] },
+  { at = 5, do = ['!Anna join'] },
+]
+
+[[case]]
+world = "flat too"
+name = "leaving with a stored grid and coming back"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'items all', 'player Anna']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5', '!Anna close'] },
+  { at = 2, do = ['!Anna leave', '!wait 1'] },
+  { at = 4, do = ['!Anna join'] },
+  { at = 6, do = ['!Anna use'] },
+]
+
+[[case]]
+world = "flat too"
+name = "sent to the Nether with a grid open"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond", "the_nether"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['gamemode creative @@Anna@@', 'execute in minecraft:the_nether run tp @@Anna@@ ~ 200 ~'] },
+  { at = 5, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat too"
+name = "sent far away with a grid open"
+players = ["Anna"]
+ticks = 8
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['tp @@Anna@@ ~ ~ ~5000'] },
+  { at = 5, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat too"
+name = "two players at once"
+players = ["Anna", "Bert"]
+ticks = 7
+do = [
+  'tp @@Bert@@ ~4 ~ ~',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+  'item replace entity @@Bert@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Bert@@ container.2 with minecraft:emerald 6',
+]
+watch = ['menu Anna', 'menu Bert', 'player Anna', 'player Bert', 'items all']
+expect_text = ["minecraft:diamond", "minecraft:emerald"]
+step = [
+  { at = 1, do = ['!Anna use', '!Bert use', '!Anna click 39', '!Bert click 39', '!Anna click 5', '!Bert click 6'] },
+  { at = 2, do = ['!Anna close'] },
+  { at = 3, do = ['!Bert close'] },
+  { at = 4, do = ['!Bert use', '!Anna use'] },
+]
+
+[[case]]
+world = "flat too"
+name = "making them and turning them back"
+players = ["Anna"]
+ticks = 20
+do = ['item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.9 with minecraft:stick 9',
+  'item replace entity @@Anna@@ container.10 with minecraft:crafting_table',
+  'item replace entity @@Anna@@ container.11 with minecraft:loom',
+  'item replace entity @@Anna@@ container.12 with minecraft:grindstone',
+  'item replace entity @@Anna@@ container.13 with minecraft:cartography_table',
+  'item replace entity @@Anna@@ container.14 with minecraft:stonecutter',
+  'item replace entity @@Anna@@ container.15 with minecraft:smithing_table',
+  'item replace entity @@Anna@@ container.16 with minecraft:anvil',
+  'item replace entity @@Anna@@ container.17 with minecraft:chipped_anvil',
+  'item replace entity @@Anna@@ container.18 with minecraft:damaged_anvil',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["crafting_on_a_stick:damaged_anvil", "crafting_on_a_stick:loom"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 10', '!Anna click 4'] },
+  { at = 2, do = ['!Anna click 11', '!Anna click 2', '!Anna click 0 0 shift'] },
+  { at = 3, do = ['!Anna click 12', '!Anna click 2', '!Anna click 0 0 shift'] },
+  { at = 4, do = ['!Anna click 13', '!Anna click 2', '!Anna click 0 0 shift'] },
+  { at = 5, do = ['!Anna click 14', '!Anna click 2', '!Anna click 0 0 shift'] },
+  { at = 6, do = ['!Anna click 15', '!Anna click 2', '!Anna click 0 0 shift'] },
+  { at = 7, do = ['!Anna click 16', '!Anna click 2', '!Anna click 0 0 shift'] },
+  { at = 8, do = ['!Anna click 17', '!Anna click 2', '!Anna click 0 0 shift'] },
+  { at = 9, do = ['!Anna click 18', '!Anna click 2', '!Anna click 0 0 shift'] },
+  { at = 10, do = ['!Anna click 19', '!Anna click 2', '!Anna click 0 0 shift'] },
+  { at = 12, do = ['!Anna click 45', '!Anna click 5', '!Anna click 0 0 shift'] },
+  { at = 13, do = ['!Anna click 44', '!Anna click 5', '!Anna click 0 0 shift'] },
+  { at = 14, do = ['!Anna click 43', '!Anna click 5', '!Anna click 0 0 shift'] },
+]
+
+[[case]]
+world = "flat too"
+name = "working at the others"
+players = ["Anna"]
+ticks = 12
+do = [
+  'experience set @@Anna@@ 10 levels',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:stonecutter',
+  'item replace entity @@Anna@@ container.1 with crafting_on_a_stick:smithing_table',
+  'item replace entity @@Anna@@ container.2 with crafting_on_a_stick:loom',
+  'item replace entity @@Anna@@ container.3 with minecraft:stone 4',
+  'item replace entity @@Anna@@ container.4 with minecraft:netherite_upgrade_smithing_template',
+  'item replace entity @@Anna@@ container.5 with minecraft:diamond_sword',
+  'item replace entity @@Anna@@ container.6 with minecraft:netherite_ingot',
+  'item replace entity @@Anna@@ container.7 with minecraft:white_banner',
+  'item replace entity @@Anna@@ container.8 with minecraft:red_dye',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:netherite_sword", "minecraft:banner_patterns"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 32', '!Anna click 0', '!Anna button 0'] },
+  { at = 2, do = ['!Anna click 1 0 shift'] },
+  { at = 3, do = ['!Anna close'] },
+  { at = 4, do = ['!Anna hold 1', '!Anna use', '!Anna click 35 0 shift', '!Anna click 36 0 shift', '!Anna click 37 0 shift'] },
+  { at = 5, do = ['!Anna click 3 0 shift'] },
+  { at = 6, do = ['!Anna close'] },
+  { at = 7, do = ['!Anna hold 2', '!Anna use', '!Anna click 38 0 shift', '!Anna click 39 0 shift', '!Anna button 5'] },
+  { at = 8, do = ['!Anna click 3 0 shift'] },
+  { at = 9, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat too"
+name = "closing the others with things in them"
+players = ["Anna"]
+ticks = 10
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:grindstone',
+  'item replace entity @@Anna@@ container.1 with crafting_on_a_stick:cartography_table',
+  'item replace entity @@Anna@@ container.2 with crafting_on_a_stick:anvil',
+  'item replace entity @@Anna@@ container.3 with minecraft:diamond_sword[enchantments={"minecraft:sharpness":3}]',
+  'item replace entity @@Anna@@ container.4 with minecraft:paper 6',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:paper"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 33 0 shift'] },
+  { at = 2, do = ['!Anna close'] },
+  { at = 4, do = ['!Anna hold 1', '!Anna use', '!Anna click 34 0 shift'] },
+  { at = 5, do = ['!Anna close'] },
+  { at = 7, do = ['!Anna hold 2', '!Anna use', '!Anna click 33 0 shift'] },
+  { at = 8, do = ['clear @@Anna@@ crafting_on_a_stick:anvil'] },
+]
+
+[[case]]
+world = "flat too"
+name = "renaming in creative never wears it"
+players = ["Anna"]
+ticks = 5
+do = [
+  'gamemode creative @@Anna@@',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:anvil',
+  'item replace entity @@Anna@@ container.3 with minecraft:diamond_sword',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["Sting"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 33 0 shift', '!Anna rename Sting'] },
+  { at = 2, do = ['!Anna click 2 0 shift'] },
+  { at = 3, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "not stored"
+name = "storeItems off"
+players = ["Anna"]
+ticks = 5
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "not stored"
+name = "storeItems off and no room"
+players = ["Anna"]
+ticks = 6
+do = [
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['give @@Anna@@ minecraft:dirt 2304'] },
+  { at = 3, do = ['!Anna close'] },
+]
+
+# The same with the game's own crafting table, to tell what our port does from what Horizon does.
+# Two of these differ without any mod: Horizon closes a dead player's menu at once, and doesn't show
+# what a command puts in the inventory while a menu is open. The cases above don't watch the menu then.
+[[case]]
+world = "game's own"
+plain = true
+name = "a normal table: closed, and the player leaves in the same moment"
+players = ["Anna"]
+ticks = 5
+do = ['setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna close'] }, # with --reopen the world is saved right after this
+]
+
+[[case]]
+world = "game's own"
+plain = true
+name = "a normal table: sent to the Nether with a grid open"
+players = ["Anna"]
+ticks = 8
+do = ['setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond", "the_nether"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['gamemode creative @@Anna@@', 'execute in minecraft:the_nether run tp @@Anna@@ ~ 200 ~'] },
+  { at = 5, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "game's own"
+plain = true
+name = "a normal table: dying with a grid open"
+players = ["Anna"]
+ticks = 60
+read = [1, 3, 5, 10, 30, 60]
+do = ['spawnpoint @@Anna@@ ~ ~ ~', 'setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
+watch = ['menu Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['kill @@Anna@@'] },
+  { at = 4, do = ['!Anna respawn'] },
+]
+
+[[case]]
+world = "game's own"
+plain = true
+name = "a normal table: its block is gone"
+players = ["Anna"]
+ticks = 6
+do = ['setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4'] },
+  { at = 2, do = ['!Anna click 39', '!Anna click 5'] },
+  { at = 3, do = ['setblock ~2 ~ ~ minecraft:air'] },
+]
+
+[[case]]
+world = "game's own"
+plain = true
+name = "a normal table: leaving with a grid open"
+players = ["Anna"]
+ticks = 8
+do = ['setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
+watch = ['menu Anna', 'items all', 'player Anna']
+expect_text = ["minecraft:diamond"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['!Anna leave', '!wait 1'] },
+  { at = 5, do = ['!Anna join'] },
+]
+
+[[case]]
+world = "game's own"
+plain = true
+name = "a normal table: a command changes the inventory meanwhile"
+players = ["Anna"]
+ticks = 6
+do = ['setblock ~2 ~ ~ minecraft:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:apple"]
+step = [
+  { at = 1, do = ['!Anna use_on 2 0 0 4'] },
+  { at = 2, do = ['item replace entity @@Anna@@ container.0 with minecraft:apple 3', 'give @@Anna@@ minecraft:dirt 70'] },
+  { at = 4, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat too"
+name = "a command changes the inventory meanwhile"
+players = ["Anna"]
+ticks = 6
+do = ['item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table', 'item replace entity @@Anna@@ container.2 with minecraft:diamond 5']
+watch = ['player Anna', 'items all']
+expect_text = ["minecraft:apple"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 39'] },
+  { at = 2, do = ['item replace entity @@Anna@@ container.3 with minecraft:apple 3', 'give @@Anna@@ minecraft:dirt 70'] },
+  { at = 4, do = ['!Anna close'] },
+]
+
+[[case]]
+world = "flat too"
+name = "back from the Nether, then sent there with every other one open"
+players = ["Anna"]
+ticks = 12
+do = [
+  'gamemode creative @@Anna@@',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:loom',
+  'item replace entity @@Anna@@ container.1 with crafting_on_a_stick:anvil',
+  'item replace entity @@Anna@@ container.3 with minecraft:white_banner 3',
+]
+watch = ['player Anna', 'items all']
+expect_text = ["minecraft:white_banner", "the_nether"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 34 0 shift'] },
+  { at = 2, do = ['execute in minecraft:the_nether run tp @@Anna@@ ~ 200 ~'] },
+  { at = 5, do = ['!Anna hold 1', '!Anna use', '!Anna click 33 0 shift'] },
+  { at = 6, do = ['execute in minecraft:overworld run tp @@Anna@@ ~ ~ ~'] },
+]
+
+[[case]]
+world = "not stored"
+name = "storeItems off and sent to the Nether"
+players = ["Anna"]
+ticks = 6
+do = [
+  'gamemode creative @@Anna@@',
+  'item replace entity @@Anna@@ container.0 with crafting_on_a_stick:crafting_table',
+  'item replace entity @@Anna@@ container.2 with minecraft:diamond 5',
+]
+watch = ['menu Anna', 'player Anna', 'items all']
+expect_text = ["minecraft:diamond", "the_nether"]
+step = [
+  { at = 1, do = ['!Anna use', '!Anna click 39', '!Anna click 5'] },
+  { at = 2, do = ['execute in minecraft:the_nether run tp @@Anna@@ ~ 200 ~'] },
+]

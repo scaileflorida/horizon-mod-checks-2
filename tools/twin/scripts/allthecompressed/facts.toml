@@ -1,0 +1,37 @@
+# What facts.py finds different, each with its reason. `row` is the row of PORT.md it belongs to.
+
+[[different]]
+fact = "speed_factor"
+ids = "allthecompressed:*"
+java = 0.4
+port = 1.0
+row = "B6"
+why = "Not a difference in the game: compressed soul sand and honey slow you down through the mod's code, and facts.py reads only what is written down. The twin run lets a pig and a boat slide over them"
+
+[[different]]
+fact = "jump_factor"
+ids = "allthecompressed:honey_block_*"
+java = 0.5
+port = 1.0
+row = "B6"
+why = "Not a difference in the game: the mod's code halves the jump, as it does the speed"
+
+[[different]]
+fact = "map_color"
+ids = "allthecompressed:*_log_*[axis=x]"
+row = "B7"
+why = "Not a difference in the game: the mod's code shows a lying log's bark on a map, and facts.py reads only what is written down, the standing log's. The independent check read them in the running game"
+
+[[different]]
+fact = "map_color"
+ids = "allthecompressed:*_log_*[axis=z]"
+row = "B7"
+why = "The same for logs lying the other way"
+
+[[different]]
+fact = "map_color"
+ids = "allthecompressed:clay_*"
+java = 9.0
+port = 10791096.0
+row = "B2"
+why = "The same colour written in two ways: Java's colour number 9 is 10791096. Clay is the only block with it, so facts.py can't see that by itself"
