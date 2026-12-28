@@ -1,0 +1,39 @@
+id = "crafting_on_a_stick"
+name = "Crafting on a Stick-H"
+version = "0.4"
+description = "Workbenches on a stick: crafting table, loom, grindstone, cartography table, stonecutter, smithing table and anvil, usable anywhere."
+authors = ["OfekN (original mod)", "DrDth (first Horizon port)", "scaileflorida"]
+license = "GPL-3.0-only"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+ported_from = { id = "crafting_on_a_stick", version = "26.4-1.0", license = "GPL-3.0-only", url = "https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick" }
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# A stick that holds something in the result's place opens with it there. Horizon lets a mod fill only a station's inputs.
+[[native.mixin]]
+id = "result"
+target = "horizon_client::game::native_stations::Game::player_open_station"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/result.rs"
+bindings = [
+  { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+  { name = "player", ty = "PlayerRef", value = "player" },
+  { name = "menu", ty = "MenuKey", value = "menu" },
+  { name = "inputs", ty = "&[Option<ItemStack>]", value = "&inputs" },
+  { name = "keep", ty = "&[ItemKey]", value = "&keep" },
+]
+
+# With regions on, Horizon closes the menu of a player who is about to go to another dimension, and doesn't say that this
+# is why. The original doesn't put the grid into the stick then, so this tells who left.
+[[native.mixin]]
+id = "leaving"
+target = "horizon_client::game::region_tasks::Tasks::hand_off"
+kind = "HEAD"
+helper = "src/mixins/leaving.rs"
+bindings = [{ name = "trip", ty = "&HandOff", value = "&hand_off" }]

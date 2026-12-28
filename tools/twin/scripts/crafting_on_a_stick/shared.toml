@@ -1,0 +1,66 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/lib.rs"
+name = "STATIONS"
+why = "Never changes"
+
+[[shared]]
+file = "src/lib.rs"
+name = "items"
+why = "Written once while the mod loads, before any region exists, and only read after that"
+
+[[shared]]
+file = "src/lib.rs"
+name = "LEFT"
+why = "One entry for each player. A player is in one region at a time, and the entry is written before that region hands the player over"
+
+[[shared]]
+file = "src/lib.rs"
+name = "open"
+why = "One entry for each player, and only the region that holds the player touches it"
+
+[[shared]]
+file = "src/lib.rs"
+name = "asked"
+why = "One entry for each player, written and taken by the region that holds the player"
+
+[[shared]]
+file = "src/lib.rs"
+name = "died"
+why = "One entry for each player, written and taken by the region that holds the player"
+
+[[shared]]
+file = "src/lib.rs"
+name = "kept"
+why = "One entry for each player. A region works on a copy, and only on players that tick in it"
+
+[[shared]]
+file = "src/settings.rs"
+name = "STORE"
+why = "One yes or no, read and written whole"
+
+[[shared]]
+file = "src/settings.rs"
+name = "LAYOUT"
+why = "One choice, read and written whole, and only the client uses it"
+
+[[shared]]
+file = "src/wheel.rs"
+name = "send"
+why = "Written once while the mod loads, and only read after that"
+
+[[shared]]
+file = "src/wheel.rs"
+name = "up"
+why = "Only the client uses it, and that runs on one thread"
+
+[[shared]]
+file = "src/wheel.rs"
+name = "last"
+why = "Only the client uses it, and that runs on one thread"
+
+[[shared]]
+file = "src/wheel.rs"
+name = "clicked"
+why = "Only the client uses it, and that runs on one thread"

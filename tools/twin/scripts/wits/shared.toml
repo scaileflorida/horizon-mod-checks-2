@@ -1,0 +1,21 @@
+# Everything in this mod that all regions share, and why that is safe. tools/twin/shared.py finds what is missing here.
+
+[[shared]]
+file = "src/kept.rs"
+name = "ASKED"
+why = "Whole entries, added and read under one lock. They never leave while a world is open, so it doesn't matter who adds one first"
+
+[[shared]]
+file = "src/kept.rs"
+name = "UNSETTLED"
+why = "Only written while ASKED is locked, so it always says what ASKED holds. A region that reads it too early looks again next tick"
+
+[[shared]]
+file = "src/kept.rs"
+name = "LOADED"
+why = "One entry for each chunk, and only the region that holds the chunk writes it. It can't be told in the wrong order: Horizon gives ground to the next region only once the last one has unloaded it, and tells mods of that before. Ground that moves in a split or merge stays in memory and isn't told at all"
+
+[[shared]]
+file = "src/mixins/places.rs"
+name = "OPEN"
+why = "One entry for each dimension, replaced whole under one lock when a dimension opens. What it points to belongs to the server, and an entry whose dimension closed gives nothing"
